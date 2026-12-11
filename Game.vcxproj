@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D22095F2-0FC3-424B-97D6-074B973AB293}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Game</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>.\Source;.\External\imgui-docking;.\External\ImGuizmo;.\External\cereal\include;.\External\tinygltf;.\External\SphereCast\Include;.\External\DirectXTex;.\External\MagicEnum;.\External\SDL3\include;.\External\navMesh\Detour\Include;.\External\navMesh\Recast\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;xinput.lib;xaudio2.lib;winmm.lib;SphereCast.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>.\External\SphereCast\lib\vs2022\$(PlatformTarget)\MT\$(Configuration);$(ProjectDir)External\DebugDraw\lib\$(PlatformTarget)\$(Configuration)\;%(AdditionalLibraryDirectories);.\External\SDL3\lib\x64</AdditionalLibraryDirectories>
+    </Link>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>Data\Shader\%(Filename).cso</ObjectFileOutput>
+      <AssemblerOutput>
+      </AssemblerOutput>
+      <AssemblerOutputFile>Data\Shader\%(Filename).cod</AssemblerOutputFile>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>.\Source;.\External\imgui-docking;.\External\ImGuizmo;.\External\cereal\include;.\External\tinygltf;.\External\SphereCast\Include;.\External\DirectXTex;.\External\MagicEnum;.\External\SDL3\include;.\External\navMesh\Detour\Include;.\External\navMesh\Recast\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;xinput.lib;xaudio2.lib;winmm.lib;SphereCast.lib;SDL3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>.\External\SphereCast\lib\vs2022\$(PlatformTarget)\MT\$(Configuration);%(AdditionalLibraryDirectories);.\External\SDL3\lib\x64</AdditionalLibraryDirectories>
+    </Link>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>Data\Shader\%(Filename).cso</ObjectFileOutput>
+      <AssemblerOutput>
+      </AssemblerOutput>
+      <AssemblerOutputFile>Data\Shader\%(Filename).cod</AssemblerOutputFile>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="External\imgui-docking\imconfig.h" />
+    <ClInclude Include="External\imgui-docking\imgui.h" />
+    <ClInclude Include="External\imgui-docking\imgui_impl_dx11.h" />
+    <ClInclude Include="External\imgui-docking\imgui_impl_win32.h" />
+    <ClInclude Include="External\imgui-docking\imgui_internal.h" />
+    <ClInclude Include="External\imgui-docking\imstb_rectpack.h" />
+    <ClInclude Include="External\imgui-docking\imstb_textedit.h" />
+    <ClInclude Include="External\imgui-docking\imstb_truetype.h" />
+    <ClInclude Include="External\ImGuizmo\ImCurveEdit.h" />
+    <ClInclude Include="External\ImGuizmo\ImGradient.h" />
+    <ClInclude Include="External\ImGuizmo\ImGuizmo.h" />
+    <ClInclude Include="External\ImGuizmo\ImSequencer.h" />
+    <ClInclude Include="External\MagicEnum\magic_enum.hpp" />
+    <ClInclude Include="External\SDL3\include\SDL3\SDL.h" />
+    <ClInclude Include="External\SphereCast\Include\SphereCast.h" />
+    <ClInclude Include="Source\Animation\AnimationController.h" />
+    <ClInclude Include="Source\Animation\AnimationEditor.h" />
+    <ClInclude Include="Source\Animation\AnimationSpeedControl.h" />
+    <ClInclude Include="Source\Bone\IKbone.h" />
+    <ClInclude Include="Source\Bone\PhysicalBone.h" />
+    <ClInclude Include="Source\Boss\Boss.h" />
+    <ClInclude Include="Source\Boss\BossAI.h" />
+    <ClInclude Include="Source\Boss\BossAnimation.h" />
+    <ClInclude Include="Source\Boss\BossAreaEchoQueue.h" />
+    <ClInclude Include="Source\Boss\BossPhaseCombatProfile.h" />
+    <ClInclude Include="Source\Boss\BossSpecialAttack.h" />
+    <ClInclude Include="Source\Camera\Camera.h" />
+    <ClInclude Include="Source\Camera\cameracontroller.h" />
+    <ClInclude Include="Source\Camera\CutScene.h" />
+    <ClInclude Include="Source\Camera\FreeCameraController.h" />
+    <ClInclude Include="Source\Character\AreaHitbox.h" />
+    <ClInclude Include="Source\Character\AttackDatabase.h" />
+    <ClInclude Include="Source\Character\character.h" />
+    <ClInclude Include="Source\Character\CombatComponent.h" />
+    <ClInclude Include="Source\Character\EventDispatcher.h" />
+    <ClInclude Include="Source\Character\HitResultBuilder.h" />
+    <ClInclude Include="Source\Character\IKComponent.h" />
+    <ClInclude Include="Source\Character\MovementComponent.h" />
+    <ClInclude Include="Source\Collision\Collision.h" />
+    <ClInclude Include="Source\Collision\Spherecast.h" />
+    <ClInclude Include="Source\Effect\EffectMeshManager.h" />
+    <ClInclude Include="Source\Effect\EffectMeshRender.h" />
+    <ClInclude Include="Source\Effect\EffectSystem.h" />
+    <ClInclude Include="Source\Effect\ParticleRender.h" />
+    <ClInclude Include="Source\Effect\ParticleSystem.h" />
+    <ClInclude Include="Source\Effect\Phase2SurfaceEmitter.h" />
+    <ClInclude Include="Source\Effect\PostprocessingRenderer.h" />
+    <ClInclude Include="Source\Effect\PostProcessManager.h" />
+    <ClInclude Include="Source\Effect\TrailManager.h" />
+    <ClInclude Include="Source\Effect\TrailRenderer.h" />
+    <ClInclude Include="Source\Framework.h" />
+    <ClInclude Include="Source\NavMesh\ArenaNavMesh.h" />
+    <ClInclude Include="Source\Player\player.h" />
+    <ClInclude Include="Source\Player\playerAnimation.h" />
+    <ClInclude Include="Source\Player\PlayerInputComponent.h" />
+    <ClInclude Include="Source\Player\PlayerPhysicsBoneComponent.h" />
+    <ClInclude Include="Source\Scene\GameMode.h" />
+    <ClInclude Include="Source\Scene\Scene.h" />
+    <ClInclude Include="Source\Scene\SceneGame.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\SceneLoading.h" />
+    <ClInclude Include="Source\Scene\SceneManager.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\SceneTitle.h" />
+    <ClInclude Include="Source\Scene\stage.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\UI.h" />
+    <ClInclude Include="Source\Shader\BasicShader.h" />
+    <ClInclude Include="Source\Shader\BloomAdaptionShader.h" />
+    <ClInclude Include="Source\Shader\ColorGradingShader.h" />
+    <ClInclude Include="Source\Shader\FinalpassShader.h" />
+    <ClInclude Include="Source\Shader\GaussianBlurShader.h" />
+    <ClInclude Include="Source\Shader\LambertShader.h" />
+    <ClInclude Include="Source\Shader\Light.h" />
+    <ClInclude Include="Source\Shader\LightManager.h" />
+    <ClInclude Include="Source\Shader\LuminanceExtractionShader.h" />
+    <ClInclude Include="Source\Shader\PBRshader.h" />
+    <ClInclude Include="Source\Shader\Shader.h" />
+    <ClInclude Include="Source\Shader\ShadowmapCasterShader.h" />
+    <ClInclude Include="Source\Shader\ShadowmapRender.h" />
+    <ClInclude Include="Source\Shader\Skybox.h" />
+    <ClInclude Include="Source\System\Audio.h" />
+    <ClInclude Include="Source\System\AudioManager.h" />
+    <ClInclude Include="Source\System\AudioResource.h" />
+    <ClInclude Include="Source\System\AudioSource.h" />
+    <ClInclude Include="Source\System\Browse.h" />
+    <ClInclude Include="Source\System\DepthStencil.h" />
+    <ClInclude Include="Source\System\Dialog.h" />
+    <ClInclude Include="Source\System\GamePad.h" />
+    <ClInclude Include="Source\System\GLTFImporter.h" />
+    <ClInclude Include="Source\System\GpuResourceUtils.h" />
+    <ClInclude Include="Source\System\Graphics.h" />
+    <ClInclude Include="Source\System\HighResolutionTimer.h" />
+    <ClInclude Include="Source\System\ImGuiRenderer.h" />
+    <ClInclude Include="Source\System\Input.h" />
+    <ClInclude Include="Source\System\Misc.h" />
+    <ClInclude Include="Source\System\Model.h" />
+    <ClInclude Include="Source\System\ModelMessDivide.h" />
+    <ClInclude Include="Source\System\ModelRenderer.h" />
+    <ClInclude Include="Source\System\Mouse.h" />
+    <ClInclude Include="Source\System\MouseInput.h" />
+    <ClInclude Include="Source\System\PrimitiveRenderer.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Source\System\RenderContext.h" />
+    <ClInclude Include="Source\System\RenderState.h" />
+    <ClInclude Include="Source\System\RenderTarget.h" />
+    <ClInclude Include="Source\System\ResourceManager.h" />
+    <ClInclude Include="Source\System\ShapeRenderer.h" />
+    <ClInclude Include="Source\System\Sprite.h" />
+    <ClInclude Include="Source\System\TransformUtils.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="External\imgui-docking\imgui.cpp" />
+    <ClCompile Include="External\imgui-docking\imgui_demo.cpp" />
+    <ClCompile Include="External\imgui-docking\imgui_draw.cpp" />
+    <ClCompile Include="External\imgui-docking\imgui_impl_dx11.cpp" />
+    <ClCompile Include="External\imgui-docking\imgui_impl_win32.cpp" />
+    <ClCompile Include="External\imgui-docking\imgui_widgets.cpp" />
+    <ClCompile Include="External\ImGuizmo\ImCurveEdit.cpp" />
+    <ClCompile Include="External\ImGuizmo\ImGradient.cpp" />
+    <ClCompile Include="External\ImGuizmo\ImGuizmo.cpp" />
+    <ClCompile Include="External\ImGuizmo\ImSequencer.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourAlloc.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourAssert.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourCommon.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourNavMesh.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourNavMeshBuilder.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourNavMeshQuery.cpp" />
+    <ClCompile Include="External\navMesh\Detour\Source\DetourNode.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\Recast.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastAlloc.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastArea.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastAssert.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastContour.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastFilter.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastLayers.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastMesh.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastMeshDetail.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastRasterization.cpp" />
+    <ClCompile Include="External\navMesh\Recast\Source\RecastRegion.cpp" />
+    <ClCompile Include="Source\Animation\AnimationController.cpp" />
+    <ClCompile Include="Source\Animation\AnimationControllerJson.cpp" />
+    <ClCompile Include="Source\Animation\AnimationControllerSequence.cpp" />
+    <ClCompile Include="Source\Animation\AnimationEditor.cpp" />
+    <ClCompile Include="Source\Bone\IKbone.cpp" />
+    <ClCompile Include="Source\Bone\LookAtIK.cpp" />
+    <ClCompile Include="Source\Bone\PhysicalBone.cpp" />
+    <ClCompile Include="Source\Bone\TwoBoneIK.cpp" />
+    <ClCompile Include="Source\Boss\Boss.cpp" />
+    <ClCompile Include="Source\Boss\BossAI.cpp" />
+    <ClCompile Include="Source\Boss\BossAnimation.cpp" />
+    <ClCompile Include="Source\Boss\BossAnimationEvents.cpp" />
+    <ClCompile Include="Source\Boss\BossAreaAttack.cpp" />
+    <ClCompile Include="Source\Boss\BossCombat.cpp" />
+    <ClCompile Include="Source\Boss\BossSpecialAttack.cpp" />
+    <ClCompile Include="Source\Boss\BossState.cpp" />
+    <ClCompile Include="Source\Camera\Camera.cpp" />
+    <ClCompile Include="Source\Camera\cameracontroller.cpp" />
+    <ClCompile Include="Source\Camera\CutScene.cpp" />
+    <ClCompile Include="Source\Camera\FreeCameraController.cpp" />
+    <ClCompile Include="Source\Character\AreaHitBox.cpp" />
+    <ClCompile Include="Source\Character\AttackDatabase.cpp" />
+    <ClCompile Include="Source\Character\character.cpp" />
+    <ClCompile Include="Source\Character\CombatComponent.cpp" />
+    <ClCompile Include="Source\Character\EventDispatcher.cpp" />
+    <ClCompile Include="Source\Character\IKComponent.cpp" />
+    <ClCompile Include="Source\Character\MovementComponent.cpp" />
+    <ClCompile Include="Source\Collision\Collision.cpp" />
+    <ClCompile Include="Source\Collision\Spherecast.cpp" />
+    <ClCompile Include="Source\Effect\EffectMeshManager.cpp" />
+    <ClCompile Include="Source\Effect\EffectMeshRender.cpp" />
+    <ClCompile Include="Source\Effect\ParticleRender.cpp" />
+    <ClCompile Include="Source\Effect\ParticleSystem.cpp" />
+    <ClCompile Include="Source\Effect\PostprocessingRenderer.cpp" />
+    <ClCompile Include="Source\Effect\PostProcessManager.cpp" />
+    <ClCompile Include="Source\Effect\TrailManager.cpp" />
+    <ClCompile Include="Source\Effect\TrailRenderer.cpp" />
+    <ClCompile Include="Source\Framework.cpp" />
+    <ClCompile Include="Source\Main.cpp" />
+    <ClCompile Include="Source\NavMesh\ArenaNavMesh.cpp" />
+    <ClCompile Include="Source\Player\player.cpp" />
+    <ClCompile Include="Source\Player\playerAnimation.cpp" />
+    <ClCompile Include="Source\Player\PlayerInputComponent.cpp" />
+    <ClCompile Include="Source\Player\PlayerPhysicsBoneComponent.cpp" />
+    <ClCompile Include="Source\Scene\SceneGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\SceneLoading.cpp" />
+    <ClCompile Include="Source\Scene\SceneManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\SceneTitle.cpp" />
+    <ClCompile Include="Source\Scene\stage.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\UI.cpp" />
+    <ClCompile Include="Source\Shader\BasicShader.cpp" />
+    <ClCompile Include="Source\Shader\BloomAdaptionShader.cpp" />
+    <ClCompile Include="Source\Shader\ColorGradingShader.cpp" />
+    <ClCompile Include="Source\Shader\FinalpassShader.cpp" />
+    <ClCompile Include="Source\Shader\GaussianBlurShader.cpp" />
+    <ClCompile Include="Source\Shader\LambertShader.cpp" />
+    <ClCompile Include="Source\Shader\Light.cpp" />
+    <ClCompile Include="Source\Shader\LightManager.cpp" />
+    <ClCompile Include="Source\Shader\LuminanceExtractionShader.cpp" />
+    <ClCompile Include="Source\Shader\PBRshader.cpp" />
+    <ClCompile Include="Source\Shader\ShadowmapCasterShader.cpp" />
+    <ClCompile Include="Source\Shader\ShadowmapRender.cpp" />
+    <ClCompile Include="Source\Shader\Skybox.cpp" />
+    <ClCompile Include="Source\System\Audio.cpp" />
+    <ClCompile Include="Source\System\AudioManager.cpp" />
+    <ClCompile Include="Source\System\AudioResource.cpp" />
+    <ClCompile Include="Source\System\AudioSource.cpp" />
+    <ClCompile Include="Source\System\DepthStencil.cpp" />
+    <ClCompile Include="Source\System\Dialog.cpp" />
+    <ClCompile Include="Source\System\DrawString.cpp" />
+    <ClCompile Include="Source\System\GamePad.cpp" />
+    <ClCompile Include="Source\System\GLTFImporter.cpp" />
+    <ClCompile Include="Source\System\GpuResourceUtils.cpp" />
+    <ClCompile Include="Source\System\Graphics.cpp" />
+    <ClCompile Include="Source\System\ImGuiRenderer.cpp" />
+    <ClCompile Include="Source\System\Input.cpp" />
+    <ClCompile Include="Source\System\Model.cpp" />
+    <ClCompile Include="Source\System\ModelMessDivide.cpp" />
+    <ClCompile Include="Source\System\ModelRenderer.cpp" />
+    <ClCompile Include="Source\System\Mouse.cpp" />
+    <ClCompile Include="Source\System\PrimitiveRenderer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="Source\System\RenderState.cpp" />
+    <ClCompile Include="Source\System\RenderTarget.cpp" />
+    <ClCompile Include="Source\System\ResourceManager.cpp" />
+    <ClCompile Include="Source\System\ShapeRenderer.cpp" />
+    <ClCompile Include="Source\System\Sprite.cpp" />
+    <ClCompile Include="Source\System\TransformUtils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shader\Basic.hlsli" />
+    <None Include="Shader\ColorGrading.hlsli" />
+    <None Include="Shader\FilterFunctions.hlsli" />
+    <None Include="Shader\Finalpass.hlsli" />
+    <None Include="Shader\GaussianBlur.hlsli" />
+    <None Include="Shader\EffectMeshRender.hlsli" />
+    <None Include="Shader\Lambert.hlsli" />
+    <None Include="Shader\Light.hlsli" />
+    <None Include="Shader\LuminanceExtraction.hlsli" />
+    <None Include="Shader\Particle.hlsli" />
+    <None Include="Shader\PCSS.hlsli" />
+    <None Include="Shader\Phase2Damage.hlsli" />
+    <None Include="Shader\physical_based_rendering_functions.hlsli" />
+    <None Include="Shader\Scene.hlsli" />
+    <None Include="Shader\shading_functions.hlsli" />
+    <None Include="Shader\ShadowmapCaster.hlsli" />
+    <None Include="Shader\ShadowmapFunctions.hlsli" />
+    <None Include="Shader\ShapeRenderer.hlsli" />
+    <None Include="Shader\PrimitiveRenderer.hlsli" />
+    <None Include="Shader\Skinning.hlsli" />
+    <None Include="Shader\Skybox.hlsli" />
+    <None Include="Shader\Sprite.hlsli" />
+    <None Include="Shader\TrailRenderer.hlsli" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Shader\BasicPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\BasicVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ColorGradingPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\EffectMeshRenderPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\EffectMeshRenderVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\FinalpassPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\GaussianBlurPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\LambertPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\LambertVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\LuminanceExtractionPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ParticleBeamGS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">4.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">4.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="Shader\ParticleGS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Geometry</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="Shader\ParticlePS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ParticleVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\PBR_ps.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ShadowmapCasterVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ShapeRendererPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\ShapeRendererVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\PrimitiveRendererPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\PrimitiveRendererVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\Skybox_ps.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\Skybox_vs.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\SmokePS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\SpritePS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\SpriteVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\TrailRendererPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\TrailRendererVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="External\DirectXTex\DirectXTex_Desktop_2022.vcxproj">
+      <Project>{371b9fa9-4c90-4ac6-a123-aced756d6c77}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
