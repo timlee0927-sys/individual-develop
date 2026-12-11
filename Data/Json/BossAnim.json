@@ -1,0 +1,1190 @@
+{
+    "actions": [
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.30000001192092896,
+            "clip": "Anim_BattleIdle_7",
+            "events": [],
+            "footIK": false,
+            "loop": true,
+            "name": "Idle",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.5,
+            "clip": "Anim_Run_30",
+            "events": [
+                {
+                    "name": "WalkSound",
+                    "time": 0.18000000715255737
+                },
+                {
+                    "name": "WalkSound",
+                    "time": 0.699999988079071
+                }
+            ],
+            "footIK": false,
+            "loop": true,
+            "name": "Run",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 14,
+            "blendIn": 0.5,
+            "clip": "Anim_Attack5_4",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.16500000655651093
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.30000001192092896
+                },
+                {
+                    "name": "TrailOpen",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.5
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.5
+                },
+                {
+                    "name": "ComboCheck",
+                    "time": 0.5049999952316284
+                },
+                {
+                    "name": "TrailClose",
+                    "time": 0.5099999904632568
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "LeftHandAttack3",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 16,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_Attack7_6",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.10000000149011612
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.20000000298023224
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "Particle",
+                    "time": 0.4300000071525574
+                },
+                {
+                    "name": "AreaHit",
+                    "time": 0.4300000071525574
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.4399999976158142
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.550000011920929
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "LeftFootShock",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.6000000238418579
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.5,
+            "clip": "Anim_Walk_45",
+            "events": [
+                {
+                    "name": "WalkSound",
+                    "time": 0.05000000074505806
+                },
+                {
+                    "name": "WalkSound",
+                    "time": 0.5600000023841858
+                }
+            ],
+            "footIK": false,
+            "loop": true,
+            "name": "WalkLoop",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 13,
+            "blendIn": 0.5,
+            "clip": "Anim_Attack4_3",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.16500000655651093
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.3499999940395355
+                },
+                {
+                    "name": "TrailOpen",
+                    "time": 0.36000001430511475
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.47999998927116394
+                },
+                {
+                    "name": "TrailClose",
+                    "time": 0.47999998927116394
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.5
+                },
+                {
+                    "name": "ComboCheck",
+                    "time": 0.5049999952316284
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "LeftHandAttack2",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.5,
+            "clip": "Anim_WalkBack_46",
+            "events": [
+                {
+                    "name": "WalkSound",
+                    "time": 0.8949999809265137
+                },
+                {
+                    "name": "WalkSound",
+                    "time": 0.5299999713897705
+                }
+            ],
+            "footIK": false,
+            "loop": true,
+            "name": "WalkBackLoop",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 8,
+            "blendIn": 0.20999999344348907,
+            "clip": "Anim_Attack1_0",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.16500000655651093
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.33000001311302185
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.3499999940395355
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3499999940395355
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.41999998688697815
+                },
+                {
+                    "name": "Particle",
+                    "time": 0.41999998688697815
+                },
+                {
+                    "name": "Charge",
+                    "time": 0.5199999809265137
+                },
+                {
+                    "name": "Explosion",
+                    "time": 0.5299999713897705
+                },
+                {
+                    "name": "Funnel",
+                    "time": 0.6449999809265137
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.7900000214576721
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "RightHandAttack",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 12,
+            "blendIn": 0.6000000238418579,
+            "clip": "Anim_Attack3_2",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.23999999463558197
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.3499999940395355
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3499999940395355
+                },
+                {
+                    "name": "TrailOpen",
+                    "time": 0.36000001430511475
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.4300000071525574
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.47999998927116394
+                },
+                {
+                    "name": "TrailClose",
+                    "time": 0.47999998927116394
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.5
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "LeftHandAttack1",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.03999999910593033,
+            "clip": "Anim_IdleGetHit_25",
+            "events": [],
+            "footIK": false,
+            "loop": false,
+            "name": "Hit",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 2.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 11,
+            "blendIn": 0.5,
+            "clip": "Anim_Attack2_1",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.20000000298023224
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.30000001192092896
+                },
+                {
+                    "name": "TrailOpen",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.3400000035762787
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.4650000035762787
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.5
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.5
+                },
+                {
+                    "name": "ComboCheck",
+                    "time": 0.5049999952316284
+                },
+                {
+                    "name": "TrailClose",
+                    "time": 0.5099999904632568
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "RightHandAttack2",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 15,
+            "blendIn": 0.05999999865889549,
+            "clip": "Anim_Attack6_5",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "HitStart",
+                    "time": 0.10000000149011612
+                },
+                {
+                    "name": "AttackSound",
+                    "time": 0.11500000208616257
+                },
+                {
+                    "name": "TrackStart",
+                    "time": 0.25
+                },
+                {
+                    "name": "SpeedUp",
+                    "time": 0.25
+                },
+                {
+                    "name": "TrackEnd",
+                    "time": 0.3700000047683716
+                },
+                {
+                    "name": "HitEnd",
+                    "time": 0.44999998807907104
+                },
+                {
+                    "name": "TrackRecover",
+                    "time": 0.550000011920929
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "LeftLegAttack",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.6000000238418579
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.6000000238418579,
+            "clip": "Anim_Stun_37",
+            "events": [],
+            "footIK": false,
+            "loop": true,
+            "name": "Stun",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.20000000298023224,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.23999999463558197,
+            "clip": "Anim_SitDown_32",
+            "events": [],
+            "footIK": false,
+            "loop": false,
+            "name": "SitDown",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 0.8299999833106995,
+            "attackID": 0,
+            "blendIn": 0.23999999463558197,
+            "clip": "Anim_StandUp_36",
+            "events": [],
+            "footIK": false,
+            "loop": false,
+            "name": "StandUp",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.5
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_GetHit1_18",
+            "events": [
+                {
+                    "name": "SpeedDown",
+                    "time": 0.20000000298023224
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "Hitback1",
+            "nextAction": "Idle",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_GetHit4_21",
+            "events": [
+                {
+                    "name": "SpeedDown",
+                    "time": 0.20000000298023224
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "Hitback4",
+            "nextAction": "Idle",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 18,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_BattleRoar_8",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                },
+                {
+                    "name": "Phase2",
+                    "time": 0.3199999928474426
+                },
+                {
+                    "name": "AreaHit",
+                    "time": 0.3199999928474426
+                },
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "Roar",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.6000000238418579
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.05000000074505806,
+            "clip": "Anim_Death_15",
+            "events": [
+                {
+                    "name": "WalkSound",
+                    "time": 0.7549999952316284
+                },
+                {
+                    "name": "Death",
+                    "time": 1.0
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "Death",
+            "nextAction": "",
+            "rootMotion": true,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 17,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_JumpStart_29",
+            "events": [
+                {
+                    "name": "AttackStart",
+                    "time": 0.0
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "JumpStart",
+            "nextAction": "Idle",
+            "rootMotion": false,
+            "sequence": "jumpAttack",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_JumpFly_28",
+            "events": [],
+            "footIK": false,
+            "loop": true,
+            "name": "JumpFly",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.0,
+            "animationOutTime": 1.0,
+            "attackID": 0,
+            "blendIn": 0.20000000298023224,
+            "clip": "Anim_JumpEnd_26",
+            "events": [],
+            "footIK": false,
+            "loop": false,
+            "name": "JumpEnd",
+            "nextAction": "Idle",
+            "rootMotion": false,
+            "sequence": "Entrance",
+            "speed": 1.0
+        },
+        {
+            "actionLock": {
+                "attack": false,
+                "counter": false,
+                "dodge": false,
+                "jump": false,
+                "move": false,
+                "turn": false
+            },
+            "additiveAction": {
+                "blendInPercent": 0.15000000596046448,
+                "blendOutPercent": 0.6000000238418579,
+                "posScale": 0.4000000059604645
+            },
+            "animationInTime": 0.44999998807907104,
+            "animationOutTime": 1.0,
+            "attackID": 17,
+            "blendIn": 0.10000000149011612,
+            "clip": "Anim_Attack7_6",
+            "events": [
+                {
+                    "name": "AttackEnd",
+                    "time": 0.9900000095367432
+                }
+            ],
+            "footIK": false,
+            "loop": false,
+            "name": "JumpAttack",
+            "nextAction": "",
+            "rootMotion": false,
+            "sequence": "",
+            "speed": 0.6000000238418579
+        }
+    ],
+    "sequences": [
+        {
+            "loop": false,
+            "name": "jumpAttack",
+            "segments": [
+                {
+                    "animationInTime": 0,
+                    "animationOutTime": 0.0555555559694767,
+                    "blendIn": 0.3050000071525574,
+                    "clip": "Anim_JumpStart_29",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1,
+                    "exitParameter": "",
+                    "exitThreshold": 0.8999999761581421,
+                    "exitType": "AnimationFinished",
+                    "loop": false,
+                    "name": "JumpStart",
+                    "speed": 0.05000000074505806
+                },
+                {
+                    "animationInTime": 0.0555555559694767,
+                    "animationOutTime": 1,
+                    "blendIn": 0.10499999672174454,
+                    "clip": "Anim_JumpStart_29",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1,
+                    "exitParameter": "JumpApex",
+                    "exitThreshold": 1,
+                    "exitType": "GameplayFloat",
+                    "loop": false,
+                    "name": "JumpStart",
+                    "speed": 0.6000000238418579
+                },
+                {
+                    "animationInTime": 0,
+                    "animationOutTime": 0.25806450843811035,
+                    "blendIn": 0.10499999672174454,
+                    "clip": "Anim_JumpFly_28",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1,
+                    "exitParameter": "HoverFinished",
+                    "exitThreshold": 1,
+                    "exitType": "GameplayFloat",
+                    "loop": false,
+                    "name": "JumpFly",
+                    "speed": 1
+                },
+                {
+                    "animationInTime": 0,
+                    "animationOutTime": 0.1746031790971756,
+                    "blendIn": 0.019999999552965164,
+                    "clip": "Anim_JumpEnd_26",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1,
+                    "exitParameter": "JumpAttackBegin",
+                    "exitThreshold": 1,
+                    "exitType": "GameplayFloat",
+                    "loop": false,
+                    "name": "JumpEnd",
+                    "speed": 0.8500000238418579
+                },
+                {
+                    "animationInTime": 0.40425533056259155,
+                    "animationOutTime": 1,
+                    "blendIn": 0.15000000596046448,
+                    "clip": "Anim_Attack7_6",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1,
+                    "exitParameter": "JumpRecoveryFinished",
+                    "exitThreshold": 1,
+                    "exitType": "GameplayFloat",
+                    "loop": false,
+                    "name": "JumpAttack",
+                    "speed": 0.4000000059604645
+                }
+            ]
+        },
+        {
+            "loop": false,
+            "name": "Entrance",
+            "segments": [
+                {
+                    "animationInTime": 0.0,
+                    "animationOutTime": 0.1746031790971756,
+                    "blendIn": 0.10000000149011612,
+                    "clip": "Anim_JumpEnd_26",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1.0,
+                    "exitParameter": "JumpAttackBegin",
+                    "exitThreshold": 1.0,
+                    "exitType": "GameplayFloat",
+                    "loop": false,
+                    "name": "JumpEnd",
+                    "speed": 0.8500000238418579
+                },
+                {
+                    "animationInTime": 0.5744680762290955,
+                    "animationOutTime": 1.0,
+                    "blendIn": 0.15000000596046448,
+                    "clip": "Anim_Attack7_6",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1.0,
+                    "exitParameter": "",
+                    "exitThreshold": 0.8999999761581421,
+                    "exitType": "AnimationFinished",
+                    "loop": false,
+                    "name": "JumpAttack",
+                    "speed": 0.6000000238418579
+                }
+            ]
+        },
+        {
+            "loop": false,
+            "name": "combo",
+            "segments": [
+                {
+                    "animationInTime": 0.0,
+                    "animationOutTime": 0.8297872543334961,
+                    "blendIn": 0.5,
+                    "clip": "Anim_Attack5_4",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1.0,
+                    "exitParameter": "",
+                    "exitThreshold": 0.8999999761581421,
+                    "exitType": "AnimationFinished",
+                    "loop": false,
+                    "name": "LeftHandAttack2",
+                    "speed": 0.5
+                },
+                {
+                    "animationInTime": 0.0,
+                    "animationOutTime": 1.0,
+                    "blendIn": 0.6000000238418579,
+                    "clip": "Anim_Attack2_1",
+                    "exitFallbackParameter": "",
+                    "exitFallbackThreshold": 1.0,
+                    "exitParameter": "",
+                    "exitThreshold": 0.8999999761581421,
+                    "exitType": "AnimationFinished",
+                    "loop": false,
+                    "name": "LeftHandAttack1",
+                    "speed": 0.5
+                }
+            ]
+        }
+    ]
+}
