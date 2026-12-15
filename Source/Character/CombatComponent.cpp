@@ -105,7 +105,7 @@ void CombatComponent::SetHurtboxActive(bool active)
 
 bool Capsule::BindsToAttack(AttackID id) const
 {
-    // 如果容器是空的，可以視為「通用/全部招式都啟用」
+    // コンテナが空なら「共通 / すべての技で有効」とみなす
     if (boundAttackIDs.empty()) return true;
 
     for (const auto& boundID : boundAttackIDs)
@@ -122,7 +122,7 @@ void CombatComponent::RefreshActiveCapsules()
     for (auto& cap : m_capsules)
     {
         if (cap.runtimeTemplate) { cap.active = false; continue; }
-        // 1. Hurtbox 邏輯：常時開啟，但受 m_hurtboxEnabled 開關控制 (例如無敵幀、無敵狀態時關閉)
+        // 1. Hurtbox のロジック: 常時有効。ただし m_hurtboxEnabled の設定に従う（無敵フレームや無敵状態では無効にするなど）
         if (cap.type == BoxType::Hurtbox)
         {
             cap.active = m_hurtboxEnabled;
@@ -130,7 +130,7 @@ void CombatComponent::RefreshActiveCapsules()
                 m_activeCapsules.push_back(cap);
             continue;
         }
-        // 2. Hitbox 邏輯：只有在攻擊狀態中，且 boundAttackID 吻合當前 AttackID 時才啟用
+        // 2. Hitbox のロジック: 攻撃中で、boundAttackID が現在の AttackID と一致する場合のみ有効
         else if (cap.type == BoxType::Hitbox)
         {
             bool isMatchingAttack = m_isAttacking && cap.BindsToAttack(m_currentAttackID);
@@ -155,11 +155,11 @@ void CombatComponent::BeginHitWindow(HitWindowID id)
 
     window.active = true;
 
-    // 每個 window 都可以重新打中 target
+    // 各 window で target に再度命中できる
     window.hitTargets.clear();
 
-    // 新 window 開始時，
-    // sweep 歷史重新開始
+    // 新しい window の開始時に、
+    // sweep の履歴をリセット
     for (Capsule& cap : m_capsules)
     {
         if (cap.type != BoxType::Hitbox)
@@ -517,7 +517,7 @@ bool CombatComponent::SweptCapsuleVsCapsule(const Capsule& hit,const Capsule& hu
     if (hit.type != BoxType::Hitbox ||hurt.type != BoxType::Hurtbox)
         return false;
 
-    // 單次 Capsule 碰撞判定
+    // 1 回の Capsule 衝突判定
     auto Test = [&](const DirectX::XMFLOAT3& start,
         const DirectX::XMFLOAT3& end) -> bool
         {
@@ -527,7 +527,7 @@ bool CombatComponent::SweptCapsuleVsCapsule(const Capsule& hit,const Capsule& hu
                 push,&impactPosition,&impactDirection);
         };
 
-    // 沒有歷史位置 / 不使用 Sweep
+    // 前フレームの位置がない / Sweep を使わない
     if (!hit.useSweep || !hit.hasLastFrame)
     {
         return Test(hit.worldStart, hit.worldEnd);
@@ -550,7 +550,7 @@ bool CombatComponent::SweptCapsuleVsCapsule(const Capsule& hit,const Capsule& hu
 
     const int sampleCount = std::clamp(static_cast<int>(std::ceil(travel / spacing)),1, 24);
 
-    // 將上一幀到目前幀的 Capsule 進行插值
+    // 前フレームから現在のフレームまで Capsule を補間
     for (int sample = 0; sample <= sampleCount; ++sample)
     {
         const float t = static_cast<float>(sample) / sampleCount;

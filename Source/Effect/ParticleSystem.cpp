@@ -127,18 +127,18 @@ void particle_system::Smokeupdate(float elapsed_time)
 		{
 			float t = 1.0f - (data[i].timer / data[i].max_timer);
 
-			// 1. 先做空氣阻力（drag降低）
+			// 1. 先に空気抵抗を適用（drag を下げる）
 			float drag = std::exp(-smokeDrag * (std::max)(elapsed_time, 0.0f));
 			data[i].vx *= drag;
 			data[i].vy *= drag;
 			data[i].vz *= drag;
 
-			// 2. 加風力（drag之後，不會被這幀消掉）
+			// 2. 風力を加える（drag の後に加え、このフレーム中に消されないようにする）
 			float windEffect = 1.5f + t * 1.0f;
 			data[i].vx += windForce.x * windEffect * elapsed_time;
 			data[i].vz += windForce.z * windEffect * elapsed_time;
 
-			// 3. 亂流擾動
+			// 3. 乱流による揺らぎ
 			data[i].vx += ((rand() % 200) - 100) * 0.0008f * elapsed_time;
 			data[i].vz += ((rand() % 200) - 100) * 0.0008f * elapsed_time;
 		}
@@ -148,12 +148,12 @@ void particle_system::Smokeupdate(float elapsed_time)
 			data[i].vy += data[i].ay * elapsed_time;
 			data[i].vz += data[i].az * elapsed_time;
 		}
-		// 位置更新
+		// 位置を更新
 		data[i].x += data[i].vx * elapsed_time;
 		data[i].y += data[i].vy * elapsed_time;
 		data[i].z += data[i].vz * elapsed_time;
 
-		// 回転更新
+		// 回転を更新
 		data[i].rot += data[i].rot_speed * elapsed_time;
 
 		// タイマー進行
@@ -236,7 +236,7 @@ void particle_system::ProjectileUpdate(float elapsedTime, const ProjectileCollis
 		}
 
 
-		// 保存上一幀位置（swept segment 用）
+		// swept segment に使う前フレームの位置を保存
 		data[i].prev_x = data[i].x;
 		data[i].prev_y = data[i].y;
 		data[i].prev_z = data[i].z;
@@ -299,7 +299,7 @@ void particle_system::ProjectileUpdate(float elapsedTime, const ProjectileCollis
             p.projectileAge += elapsedTime;
         }
 
-		// Small → Big（跟飛行距離）
+		// Small -> Big（飛行距離に応じて）
 		float growT = data[i].projectileAge / data[i].growDuration;
 		growT = std::clamp(growT, 0.0f, 1.0f);
 		growT = growT * growT * (3.0f - 2.0f * growT); // SmoothStep
@@ -307,7 +307,7 @@ void particle_system::ProjectileUpdate(float elapsedTime, const ProjectileCollis
 		data[i].w = data[i].w_start + (data[i].w_end - data[i].w_start) * growT;
 		data[i].h = data[i].h_start + (data[i].h_end - data[i].h_start) * growT;
 
-		// Alpha 保持
+		// Alpha を維持
 		data[i].alpha = data[i].alpha_start;
 
 		// Rotation
@@ -438,7 +438,7 @@ int particle_system::BuildParticleVertices(bool& useBeamShader)
 		}
 		else
 		{
-			// 原本普通 particle
+			// 元の通常 particle
 			vertices[n].param.x = data[i].rot;
 			vertices[n].param.y = data[i].type;
 			vertices[n].param.z = static_cast<float>(komax);
@@ -638,7 +638,7 @@ void particle_system::setFlame(int type,float timer,const DirectX::XMFLOAT3& pos
 	data[i].ay = force.y;
 	data[i].az = force.z;
 
-	// 火炎可以做到「窄 → 長」
+	// 炎を「細く -> 長く」できる
 	data[i].w_start = data[i].w = sizeStart.x;
 	data[i].h_start = data[i].h = sizeStart.y;
 

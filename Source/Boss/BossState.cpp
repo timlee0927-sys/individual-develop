@@ -71,7 +71,7 @@ void Boss::AddStunPoint(float StunPoint)
 
     stunParms.stunPoint = (std::min)(stunParms.stunPoint + StunPoint,stunParms.maxStunPoint);
 
-    // 成功防反後暫停自然恢復
+    // パリィ成功後は自然回復を一時停止
     stunParms.stunDecayDelay = stunParms.stunRecoverTime;
 }
 
@@ -118,7 +118,7 @@ void Boss::OnCounterSuccess(const AttackData& attack)
     AddStunPoint(attack.stunPoint);
     ResetAttackState();
     EnterStun();
-    // 普通防反成功 -> Hit
+    // 通常のパリィ成功 -> Hit
     if (attack.bossReactionType == BossHitReactionType::Hitback1)
     {
         input.intent = BossIntent::Hitback1;
@@ -136,7 +136,7 @@ bool Boss::CanBeExecuted(const DirectX::XMFLOAT3& playerPosition, float playerYa
     if (!stunParms.isStunned || m_executionActive || c_combatComp.StatusData.health <= 0)
         return false;
 
-    // 1. Player -> Boss 弱點
+    // 1. Player -> Boss の弱点
     const float dx = stunPoint.position.x - playerPosition.x;
     const float dz = stunPoint.position.z - playerPosition.z;
 
@@ -149,7 +149,7 @@ bool Boss::CanBeExecuted(const DirectX::XMFLOAT3& playerPosition, float playerYa
 
     const float invDist = 1.0f / sqrtf(distanceSq);
 
-    // 2. Player 必須面向 Boss
+    // 2. Player は Boss の方を向いている必要がある
     const float playerForwardX = sinf(playerYaw);
     const float playerForwardZ = cosf(playerYaw);
 
@@ -157,11 +157,11 @@ bool Boss::CanBeExecuted(const DirectX::XMFLOAT3& playerPosition, float playerYa
         playerForwardX * dx * invDist +
         playerForwardZ * dz * invDist;
 
-    // 左右各 60 度
+    // 左右それぞれ 60 度
     if (playerDot < 0.5f)
         return false;
 
-    // 3. Player 必須企喺 Boss 正面
+    // 3. Player は Boss の正面にいる必要がある
     const float toPlayerX = playerPosition.x - Body.position.x;
     const float toPlayerZ = playerPosition.z - Body.position.z;
     const float bossDistanceSq = toPlayerX * toPlayerX + toPlayerZ * toPlayerZ;
@@ -175,7 +175,7 @@ bool Boss::CanBeExecuted(const DirectX::XMFLOAT3& playerPosition, float playerYa
     const float bossForwardZ = cosf(Body.angle.y);
     const float bossDot = bossForwardX * toPlayerX * bossInvDist + bossForwardZ * toPlayerZ * bossInvDist;
 
-    // Boss 正面左右各 60 度
+    // Boss の正面から左右それぞれ 60 度
     const float frontDot = 0.5f;
 
     if (bossDot < frontDot)
@@ -245,7 +245,7 @@ void Boss::FinishExecution()
     stunParms.stunPoint = 0.0f;
     stunParms.stunDecayDelay = 0.0f;
 
-    // Boss 仍然存活
+    // Boss がまだ生存している
     if (c_combatComp.StatusData.health > 0)
     {
         c_animation.Play("StandUp", AnimationLayer::Base, true);

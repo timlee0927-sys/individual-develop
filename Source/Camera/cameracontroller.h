@@ -9,16 +9,16 @@ public:
         bool preservePitchOnLock = false;
         bool autoFraming = true;
         float transitionSeconds = 1.0f;
-        float acquireDistance = 15.0f; //鎖定最大距離
-        float releaseDistance = 20.0f; //解除距離
+        float acquireDistance = 15.0f; // ロック可能な最大距離
+        float releaseDistance = 20.0f; // ロック解除距離
         float minDistance = 1.0f;
-        float maxDistance = 10.0f; //鏡頭距離上限
-        float pitchDegrees = -10.0f; //固定鎖定俯角
+        float maxDistance = 10.0f; // カメラ距離の上限
+        float pitchDegrees = -10.0f; // ロック中の固定俯角
 
-        float targetWeight = 0.1f; //越大越靠近 Boss 鎖定點
-        float framingFill = 0.7f; //越細越遠
-        float yawSharpness = 2.0f; //追蹤方向反應
-        float maxYawDegreesPerSecond = 540.0f; //轉速上限
+        float targetWeight = 0.1f; // 値が大きいほど Boss のロック位置に近づく
+        float framingFill = 0.7f; // 値が小さいほど遠くなる
+        float yawSharpness = 2.0f; // 追跡方向への反応
+        float maxYawDegreesPerSecond = 540.0f; // 回転速度の上限
         float playerRadius = 0.85f;
         float targetSharpness = 10.0f;
         float zoomOutSharpness = 12.0f;
@@ -84,14 +84,14 @@ private:
         float camPitch = 0.0f;
         float camYawSmoothed = 2.5f;
         float camPitchSmoothed = 0.0f;
-        float distance = 2.6f;         // 鏡頭與角色距離,愈細愈近
+        float distance = 2.6f;         // カメラとキャラクターの距離。値が小さいほど近い
         float currentDistance = 2.6f;
-        float sideOffset = 0.0f;      // 角度偏移,0.0f在背後
+        float sideOffset = 0.0f;      // 角度オフセット。0.0f は真後ろ
         float upOffset = -2.0f;       // 上下角度
-        float height = 1.0f;           // 鏡頭高度（接近頭部）
+        float height = 1.0f;           // カメラの高さ（頭部に近い位置）
         float rotateSpeed = DirectX::XMConvertToRadians(2.0f);
-        float smoothFactor = 100.0f;  // 鏡頭角度平滑,鏡頭轉動看起來更自然,愈小轉愈不平滑?
-        float targetOffset = 0.0f;   //角色位置, 0在中間,負數左邊,
+        float smoothFactor = 100.0f;  // カメラ角度の平滑化。小さいほど回転がぎこちなくなる？
+        float targetOffset = 0.0f;   // キャラクターの画面位置。0 は中央、負数は左側
         bool hasRenderedView = false;
     }normalSetting;
 
@@ -160,7 +160,7 @@ private:
         DirectX::XMFLOAT3 fromEye{};
         DirectX::XMFLOAT3 fromFocus{};
 
-        // 處刑開始時記錄方向
+        // 処刑開始時の向きを記録
         DirectX::XMFLOAT3 forward{};
         DirectX::XMFLOAT3 right{};
     } executionCamera;

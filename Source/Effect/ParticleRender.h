@@ -368,13 +368,13 @@ private:
 
 		float emitPerSecond = 2000.0f;
 
-		float beamRadius = 0.0f;          // 能量帶半徑
-		float beamThickness = 0.25f;      // 圓環厚度
-		float beamHeight =8.0f;          // 整條能量帶高度
+		float beamRadius = 0.0f;          // エネルギー帯の半径
+		float beamThickness = 0.25f;      // リングの厚さ
+		float beamHeight =8.0f;          // エネルギー帯全体の高さ
 
-		float inwardSpeed = 0.45f;        // 向中心收
-		float swirlSpeed = 0.0f;         // 少少旋轉
-		float horizontalJitter = 0.08f;   // 輕微亂流
+		float inwardSpeed = 0.45f;        // 中心に向けて収縮
+		float swirlSpeed = 0.0f;         // わずかに回転
+		float horizontalJitter = 0.08f;   // 弱い乱流
 
 		float fallSpeedMin = 0.0f;
 		float fallSpeedMax = 10.75f;
@@ -395,7 +395,7 @@ private:
 	struct GroundSlamParameters
 	{
 		bool enable = true;
-		// 3. 爆發煙塵 (Dust Cloud)
+		// 3. 爆発時の煙（Dust Cloud）
 		int dustCount = 24;
 		float dustStartSize = 0.8f;
 		float dustEndSize = 2.0f;
@@ -411,7 +411,7 @@ private:
 		float rockSpeedMax = 1.8f;
 		float rockSize = 0.04f;
 		float rockLife = 1.5f;
-		float gravity = -14.0f; // 重力讓石頭掉回地面
+		float gravity = -14.0f; // 重力で岩を地面に落とす
 		DirectX::XMFLOAT3 rockColor = { 173.0f / 255,140.0f / 255, 84.0f / 255 };
 	};
 
@@ -442,23 +442,23 @@ private:
 		bool enable = true;
 		int emitCount = 97;
 
-		// 光球半徑附近生成
+		// 光球の半径付近に生成
 		float sphereRadiusMin = 0.0f;
 		float sphereRadiusMax = 0.4f;
 
-		// 向外伸出
+		// 外側へ伸ばす
 		float outwardSpeedMin = 0.0f;
 		float outwardSpeedMax = 4.3f;
 
-		// 向外再慢慢擴張
+		// 外側へゆっくり広げる
 		float radialAccelMin = 0.0f;
 		float radialAccelMax = 2.6f;
 
-		// 切線方向搖擺 / 擺動
+		// 接線方向に揺らす
 		float tangentSpeedMin = 1.0f;
 		float tangentSpeedMax = 0.0f;
 
-		// 切線方向再加少少力，令火舌唔會直直一條
+		// 接線方向に少し力を加え、炎をまっすぐな形にしない
 		float tangentAccelMin = 0.0f;
 		float tangentAccelMax = 0.0f;
 
@@ -466,25 +466,25 @@ private:
 		float lifeMin = 1.1f;
 		float lifeMax = 0.0f;
 
-		// Sprite 尺寸：窄而長
+		// Sprite のサイズ: 細長い形
 		DirectX::XMFLOAT2 sizeStartMin = { 0.1f, 0.2f };
 		DirectX::XMFLOAT2 sizeStartMax = { 0.1f, 0.0f };
 
 		DirectX::XMFLOAT2 sizeEndMin = { 0.2f, 0.5f };
 		DirectX::XMFLOAT2 sizeEndMax = { 1.0f, 3.0f };
 
-		// 透明度
+		// 不透明度
 		float alphaMin = 0.0f;
 		float alphaMax = 0.05f;
 
-		// 發光色
+		// 発光色
 		DirectX::XMFLOAT3 colorMin = { 0.876f, 0.836f, 0.372f };
 		DirectX::XMFLOAT3 colorMax = { 1.0f, 0.971f, 0.0f };
 
-		// 額外隨機旋轉，避免太齊
+		// 粒子が整列しすぎないよう、回転をランダムに追加
 		float rotationJitter = 0.20f;
 
-		// 自轉速度
+		// 自転速度
 		float rotationSpeedMin = -0.8f;
 		float rotationSpeedMax = 0.8f;
 	};
@@ -541,7 +541,7 @@ private:
 		float timer = 0.0f;
 		float beamEmitTimer = 0.0f;
 
-		// 每粒 pulse 自己嘅位置
+		// 各 pulse の位置
 		DirectX::XMFLOAT3 position = { 0,0,0 };
 		DirectX::XMFLOAT3 shootTarget = { 0,0,0 };
 
@@ -574,17 +574,17 @@ private:
 	};
 	EnergyFlameTransition energyFlameTransition;
 
-	//粒子散佈->匯集->放出
+	// パーティクルを散布 -> 集束 -> 放出
 	struct EnergyBurstParams
 	{
 		int count = 60;
 
 		float spawnRadius = 3.0f;
-		// 漂浮速度
+		// 漂う速度
 		float driftSpeedMin = 0.7f;
 		float driftSpeedMax = 1.4f;
 
-		// 少量向上漂
+		// 少し上向きに漂う
 		float upwardSpeedMin = 0.1f;
 		float upwardSpeedMax = 0.3f;
 
@@ -668,7 +668,7 @@ private:
 		float speedMin = 15.0f;
 		float speedMax = 20.0f;
 
-		// Beam 周圍少量偏移
+		// Beam の周囲に少しオフセット
 		float jitterRadiusMin = 0.0f;
 		float jitterRadiusMax = 0.01f;
 
@@ -712,7 +712,7 @@ private:
 
 	struct GroundSparkParams
 	{
-		// 主火花
+		// メインの火花
 		int sparkCount = 100;
 
 		float speedMin = 3.0f;
@@ -721,11 +721,11 @@ private:
 		float lifeMin = 0.14f;
 		float lifeMax = 0.34f;
 
-		// 愈高 = 愈向上噴
+		// 値が大きいほど、上方向へ強く噴き出す
 		float normalBiasMin = 0.3f;
 		float normalBiasMax = 0.9f;
 
-		// 橫向散開
+		// 横方向へ広がる
 		float tangentSpread = 1.0f;
 
 		float gravity = -18.0f;
@@ -752,7 +752,7 @@ private:
 		{ 3.5f, 2.2f, 0.5f };
 
 
-		// 地面貼住飛嘅細火星
+		// 地面近くを飛ぶ小さな火花
 		int groundSparkCount = 20;
 
 		float groundSpeedMin = 3.0f;
@@ -778,12 +778,12 @@ private:
 
 	struct DeathSmokeParams
 	{
-		// 初始爆發數量
+		// 最初の爆発数
 		int blackCount = 200;
 		int whiteCount = 140;
 		int dustCount = 700;
 
-		// 持續噴發
+		// 継続して噴出
 		float burstDuration = 0.45f;
 		float blackEmitRate = 400.0f;
 		float whiteEmitRate = 100.0f;
@@ -812,16 +812,16 @@ private:
 		float dustDrag = 0.6f;
 		DirectX::XMFLOAT3 dustColor = { 0.95f, 0.95f, 1.0f }; //248,166,69
 
-		// 煙霧運動
+		// 煙の動き
 		float upwardSpeed = 0.3f;
 		float buoyancy = 0.8f;
 		float windStrength = 2.0f;
 
-		// 顏色
+		// 色
 		DirectX::XMFLOAT3 blackColor = { 0.08f, 0.08f, 0.10f };
 		DirectX::XMFLOAT3 whiteColor = { 0.82f, 0.84f, 0.88f };
 
-		// 即時渲染透明度倍率
+		// 実際の描画時に適用する透明度倍率
 		float blackOpacity = 1.0f;
 		float whiteOpacity = 1.0f;
 

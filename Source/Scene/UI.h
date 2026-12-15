@@ -60,21 +60,21 @@ private:
    
     struct DelayBar
     {
-        float delayedHP = 100.0f;    // 黃色 HP
-        float hpDelayTimer = 0.0f;  // 延遲計時器
-        int lastHP = 100;           // 上一幀 HP
+        float delayedHP = 100.0f;    // 黄色の HP
+        float hpDelayTimer = 0.0f;  // 遅延タイマー
+        int lastHP = 100;           // 前フレームの HP
         bool hpInitialized = false;
 
-        bool isDecreaseSequence = false; // 是否處於連續消耗
-        float decreaseGapTimer = 0.0f;   // 距離上次消耗的時間
+        bool isDecreaseSequence = false; // 継続して消費中かどうか
+        float decreaseGapTimer = 0.0f;   // 前回消費してからの時間
     };
 
     DelayBar playerHPBar;
     DelayBar bossHPBar;
     DelayBar playerSPBar;
 
-    float m_Delay = 0.8f;      // 延遲 0.3 秒
-    float m_FollowSpeed = 0.4f; // 每秒減少 多少HP
+    float m_Delay = 0.8f;      // 0.3 秒遅延
+    float m_FollowSpeed = 0.4f; // 1 秒あたりに減る HP 量
     float m_DecreaseGapSpeed = 1.0f; 
 
     struct Debug

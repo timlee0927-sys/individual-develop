@@ -18,7 +18,7 @@ struct FootIKBone
 	DirectX::XMFLOAT3	hitnormal = {};
 	bool				hit = false;
 
-	// 每隻腳獨立保存。腿伸直時，使用上一幀防止 pole 翻轉。
+	// 各脚の状態を個別に保存する。脚が伸びきったときに前フレームの値を使い、pole の反転を防ぐ。
 	DirectX::XMFLOAT3 lastPoleDirectionWorld = { 0, 0, 0 };
 	bool hasLastPoleDirection = false;
 };
@@ -30,7 +30,7 @@ struct LookAtIKBone
 	DirectX::XMFLOAT3 forward = {};
 	DirectX::XMFLOAT3 target = {};
 
-	// 目前平滑後嘅 yaw
+	// 現在の平滑化後の yaw
 	float currentYaw = 0.0f;
 	float targetYaw = 0.0f;
 
@@ -38,7 +38,7 @@ struct LookAtIKBone
 	float currentPitch = 0.0f;
 	float targetPitch = 0.0f;
 
-	// 呢粒 bone 負責幾多比例
+	// この bone が担当する割合
 	float weight = 1.0f;
 	bool recovering = false;
 };

@@ -318,7 +318,7 @@ void Boss::UpdateJumpAttack(float elapsedTime)
 
             jumpParms.dropWarningActive = false;
             jumpParms.warningRemaining = 0.0f;
-            // 固定 XZ，只保留垂直速度
+            // XZ を固定し、垂直方向の速度だけを残す
             velocity.x = 0.0f;
             velocity.z = 0.0f;
 
@@ -336,7 +336,7 @@ void Boss::UpdateJumpAttack(float elapsedTime)
     {
         jumpParms.jumpEffectPlayed = true;
 
-        // JumpStart 動畫播放到雙腳離地位置
+        // JumpStart アニメーションが両足の離地位置まで再生された
         if (c_animation.NormalizedTime(AnimationLayer::Base)
             >= jumpParms.takeoffNormalizedTime)
         {
@@ -386,7 +386,7 @@ void Boss::UpdateJumpAttack(float elapsedTime)
     {
         auto& velocity = c_movementComp.MovementData.velocity;
 
-        // 最高點停止移動
+        // 頂点で移動を停止
         velocity.x = 0.0f;
         velocity.y = 0.0f;
         velocity.z = 0.0f;
@@ -400,14 +400,14 @@ void Boss::UpdateJumpAttack(float elapsedTime)
 
         jumpParms.hoverRemaining = 0.0f;
 
-        // Phase 2：重新定位
+        // Phase 2: 再配置
         if (jumpParms.trackPlayerInHover && !Player::Instance().IsDead())
         {
             const DirectX::XMFLOAT3 playerPos = Player::Instance().GetPosition();
 
             DirectX::XMFLOAT3 landing{};
             bool found = FindJumpLanding(playerPos,landing,3.0f);
-            // 保存最終落點
+            // 最終着地点を保存
             jumpParms.targetPosition = playerPos;
             if (!found)
             {
@@ -418,7 +418,7 @@ void Boss::UpdateJumpAttack(float elapsedTime)
             {
                 EndJumpAttack();
 
-                // 需要配合目前 AnimationSequence 的中斷處理
+                // 現在の AnimationSequence の中断処理に合わせる必要がある
                 c_animation.Play("JumpEnd",AnimationLayer::Base,true);
 
                 break;
@@ -431,11 +431,11 @@ void Boss::UpdateJumpAttack(float elapsedTime)
             {
                 Body.angle.y = std::atan2(dx, dz);
             }
-            // 只修改水平位置，不改變最高點高度
+            // 水平位置だけを変更し、頂点の高さは変えない
             Body.position.x = landing.x;
             Body.position.z = landing.z;
 
-            // Diving 的高度判斷要改用新落點地面
+            // Diving の高さ判定は新しい着地点の地面を使う
             jumpParms.takeoffY = landing.y;
 
             jumpParms.dropWarningPosition =
@@ -476,17 +476,17 @@ void Boss::UpdateJumpAttack(float elapsedTime)
 
         jumpParms.warningRemaining =(std::max)(0.0f,jumpParms.warningRemaining - elapsedTime);
 
-        // 最後一段時間停止生成粒子
-        // 讓已存在的粒子自然消失
+        // 最後の区間ではパーティクルの生成を停止
+        // 生成済みのパーティクルは自然に消えるようにする
         const float fadeTime = std::clamp(jumpParms.warningFadeOutTime,0.0f,jumpParms.warningDuration);
 
         jumpParms.dropWarningActive = jumpParms.warningRemaining > fadeTime;
 
-        // 警告時間未完
+        // 警告時間がまだ残っている
         if (jumpParms.warningRemaining > 0.0f)
             break;
 
-        // 光柱停止生成，開始正式下墜
+        // 光柱の生成を止め、本格的に落下を開始
         BeginDive();
 
         break;
@@ -494,7 +494,7 @@ void Boss::UpdateJumpAttack(float elapsedTime)
 
     case JumpPhase::Diving:
     {
-        // 由離地高度判斷幾時轉入 JumpAttack 姿勢
+        // 地面からの高さで JumpAttack 姿勢へ移るタイミングを判定
         const float heightAboveStart = Body.position.y - jumpParms.takeoffY;
 
         if (heightAboveStart <= jumpParms.attackBeginHeight)
@@ -549,11 +549,11 @@ void Boss::UpdateJumpAttack(float elapsedTime)
 
 bool Boss::IsValidJumpLanding(const DirectX::XMFLOAT3& landing) const
 {
-    // 使用 Boss 現有碰撞半徑
+    // Boss の現在の衝突半径を使う
     const float radius =
         c_movementComp.sphereCastFactor.sphereRadius + c_movementComp.sphereCastFactor.skinWidth;
 
-    // 從目前空中高度或地面上方開始檢查
+    // 現在の空中高度、または地面より上から判定を開始
     const float startY = (std::max)(Body.position.y + 0.5f,landing.y + radius + 5.0f);
 
     const DirectX::XMFLOAT3 start =
@@ -581,7 +581,7 @@ bool Boss::IsValidJumpLanding(const DirectX::XMFLOAT3& landing) const
     if (!hit)
         return false;
 
-    // 撞到的東西必須接近預期地板
+    // 衝突対象は想定した床に近い必要がある
     constexpr float groundTolerance = 0.25f;
 
     if (std::fabs(castDistance - expectedDistance) > groundTolerance)
@@ -589,7 +589,7 @@ bool Boss::IsValidJumpLanding(const DirectX::XMFLOAT3& landing) const
         return false;
     }
 
-    // 必須是朝上的地面
+    // 上向きの地面である必要がある
     if (hitNormal.y < 0.7f)
         return false;
 
@@ -605,12 +605,12 @@ bool Boss::FindJumpLanding(const DirectX::XMFLOAT3& desired,DirectX::XMFLOAT3& o
         return false;
 
     const float PI = DirectX::XM_PI;
-    const float step = 0.4f; // 每圈半徑增量
+    const float step = 0.4f; // 各周回で増やす半径
     const int samples = 16;
 
     maxSearchRadius = (std::max)(0.0f, maxSearchRadius);
 
-    // 先嘗試玩家正下方，再逐圈向外搜尋
+    // まずプレイヤーの真下を試し、その後、周囲を外側へ順に検索
     for (float r = 0.0f;r <= maxSearchRadius + 0.001f;r += step)
     {
         const int count = r < 0.001f ? 1 : samples;
@@ -628,13 +628,13 @@ bool Boss::FindJumpLanding(const DirectX::XMFLOAT3& desired,DirectX::XMFLOAT3& o
 
             DirectX::XMFLOAT3 projected{};
 
-            // 必須接近合法 NavMesh 地面
+            // 有効な NavMesh の地面に近い必要がある
             if (!nav.ProjectToArenaFloor(candidate,projected,0.12f))
             {
                 continue;
             }
 
-            // 確保下墜球體不會先撞到障礙物
+            // 落下する球体が障害物に先に衝突しないようにする
             if (!IsValidJumpLanding(projected))
                 continue;
 
@@ -722,7 +722,7 @@ void Boss::CollisionAttackVsPlayer()
                 overlaps = m_specialAttack.IntersectAreaHitbox(hit,playerHurt,
                     Player::Instance().GetPosition(),impactPosition);
             }
-            // 普通攻擊：使用共通 Sweep
+            // 通常攻撃: 共通の Sweep を使う
             else
             {
                 overlaps = c_combatComp.SweptCapsuleVsCapsule(hit,playerHurt,pushVector,
@@ -750,8 +750,8 @@ void Boss::CollisionAttackVsPlayer()
                 attackDirection = DirectX::XMVectorSubtract(playerCenter, explosionCenter);
                 attackDirection = DirectX::XMVectorSetY(attackDirection, 0.0f);
 
-                // 如果 Player 剛好處於爆炸中心，
-                // 使用 Boss → Player 作為後備方向
+                // プレイヤーが爆発の中心にいる場合は、
+                // Boss → Player を予備の方向として使う
                 if (DirectX::XMVectorGetX(
                     DirectX::XMVector3LengthSq(attackDirection)) < 0.000001f)
                 {
@@ -760,7 +760,7 @@ void Boss::CollisionAttackVsPlayer()
                     attackDirection = DirectX::XMVectorSetY(attackDirection, 0.0f);
                 }
             }
-            // 普通攻擊：使用 Hitbox 移動方向
+            // 通常攻撃: Hitbox の移動方向を使う
             else if (hit.hasLastFrame)
             {
                 DirectX::XMVECTOR currentCenter = DirectX::XMVectorScale(
@@ -777,7 +777,7 @@ void Boss::CollisionAttackVsPlayer()
                 attackDirection = DirectX::XMVectorSetY(attackDirection, 0.0f);
             }
 
-            // 共通
+            // 共通処理
             float lengthSq = DirectX::XMVectorGetX(
                 DirectX::XMVector3LengthSq(attackDirection));
 
@@ -821,14 +821,14 @@ void Boss::CollisionAttackVsPlayer()
                 return;
             }
 
-            // 扣血與觸發效果
+            // ダメージを与えて効果を発生させる
             const bool applied = Player::Instance().GetCombat().ApplyDamage(
                 result,
                 [this](const HitResult& res) { Player::Instance().OnDamage(res); },
                 [this]() { Player::Instance().OnDead(); }
             );
 
-            // 標記已擊中
+            // 命中済みとして記録
             c_combatComp.RecordHitTarget(hit, playerPtr);
             c_combatComp.MarkHitboxCollision(hit);
             

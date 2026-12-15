@@ -19,7 +19,7 @@ static bool OpenFileFromWindow(char* outPath, size_t outPathSize)
         "All Files\0*.*\0";
 
     ofn.nFilterIndex = 1;
-    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR; // 不改變遊戲目前工作目錄
+    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR; // ゲームの現在の作業ディレクトリを変更しない
 
     if (!GetOpenFileNameA(&ofn))
         return false;

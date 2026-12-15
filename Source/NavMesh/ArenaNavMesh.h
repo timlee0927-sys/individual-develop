@@ -9,19 +9,19 @@ class dtNavMeshQuery;
 
 struct ArenaNavConfig
 {
-    float cellSize = 0.10f; //數值越小,精度越高,更貼近障礙物輪廓
-    float cellHeight = 0.10f; //數值越小：對地面高低差、台階、低矮障礙物判斷更細緻。
+    float cellSize = 0.10f; // 値が小さいほど精度が上がり、障害物の輪郭に近づく
+    float cellHeight = 0.10f; // 値が小さいほど、地面の高低差、段差、低い障害物を細かく判定する。
 
-    float agentRadius = 0.7f;  //  碰撞半徑.
-    float agentHeight = 3.0f;  //碰撞高度
-    float agentMaxClimb = 0.3f; //地面步行時最大台階高度,
-    float agentMaxSlope = 40.0f; //最大地面斜度
+    float agentRadius = 0.7f;  // 衝突半径
+    float agentHeight = 3.0f;  // 衝突高さ
+    float agentMaxClimb = 0.3f; // 歩行時に越えられる最大段差
+    float agentMaxSlope = 40.0f; // 地面の最大傾斜
 
     float arenaFloorY = 0.0f;
-    float floorTolerance = 0.45f; //代表容許地板高度同 arenaFloorY 相差幾多
+    float floorTolerance = 0.45f; // 床面と arenaFloorY の高低差として許容する値
 
-    float maxSimplificationError = 1.3f; //越細越貼近原本地形
-    float maxEdgeLength = 12.0f; //越細保留更多邊界頂點
+    float maxSimplificationError = 1.3f; // 値が小さいほど元の地形に近づく
+    float maxEdgeLength = 12.0f; // 値が小さいほど、より多くの境界頂点を保持する
 };
 
 class ArenaNavMesh

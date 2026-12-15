@@ -189,7 +189,7 @@ void Stage::BuildNavMesh()
         return;
     }
 
-    // 確保使用目前最新 Stage Transform
+    // 最新の Stage Transform を使う
     UpdateTransform(terrain);
 
     std::vector<float> navVertices;
@@ -204,7 +204,7 @@ void Stage::BuildNavMesh()
         return;
     }
 
-    // 使用 ImGui 可調整嘅設定
+    // ImGui から設定を調整できる
     const bool buildOK = m_navMesh.Build(navVertices,navTriangles,m_navConfig);
 
     if (!buildOK)
@@ -253,7 +253,7 @@ void Stage::DrawDebugGUI()
     std::string label = "-Stage ";
     ImGui::Checkbox(("Divide" + label).c_str(), &m_divide);
     const char* shaderID[] = { "PBR","Lambert" };
-    if (ImGui::BeginCombo(("ShaderMode" + label).c_str(), shaderID[m_pbr_data_override.usePBR])) // Label 顯示目前選中項目
+    if (ImGui::BeginCombo(("ShaderMode" + label).c_str(), shaderID[m_pbr_data_override.usePBR])) // 現在選択中の項目を Label に表示
     {
         for (int n = 0; n < IM_ARRAYSIZE(shaderID); n++)
         {
@@ -263,7 +263,7 @@ void Stage::DrawDebugGUI()
                 m_pbr_data_override.usePBR = n;
             }
             if (is_selected)
-                ImGui::SetItemDefaultFocus(); // 滑鼠或鍵盤焦點
+                ImGui::SetItemDefaultFocus(); // マウスまたはキーボードのフォーカス
         }
         ImGui::EndCombo();
     }
@@ -394,7 +394,7 @@ void Stage::DrawDebugGUI()
         ImGui::TreePop();
     }
 
-    // 將 NavMesh 三角形投影到畫面上
+    // NavMesh の三角形を画面に投影
     if (m_showNavMesh && !m_navDebugTriangles.empty())
     {
         auto view = Camera::Instance().GetView();

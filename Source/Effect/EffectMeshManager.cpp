@@ -107,7 +107,7 @@ int EffectMeshManager::PlayEffectMesh(const EffectMeshDesc& desc)
     instance.active = true;
     instance.liveEffectParms = desc.effectParms;
 
-    // 載入貼圖 (若有需要)
+    // 必要な場合はテクスチャを読み込む
     EffectMeshRenderer* renderer = Graphics::Instance().GetEffectMeshRenderer();
     if (renderer)
     {
@@ -127,10 +127,10 @@ void EffectMeshManager::PlayEffectPreset(const std::string& presetName, DirectX:
     auto it = m_meshEffectPresets.find(presetName);
     if (it != m_meshEffectPresets.end())
     {
-        EffectMeshDesc desc = it->second; // 複製 Preset 設定
-        desc.position = pos;              // 注入 Gameplay 實時位置
+        EffectMeshDesc desc = it->second; // Preset の設定をコピー
+        desc.position = pos;              // Gameplay の現在位置を反映
 
-        PlayEffectMesh(desc); // 生成真正會消失的 Gameplay 特效實例
+        PlayEffectMesh(desc); // 実際に消滅する Gameplay 用のエフェクトインスタンスを生成
     }
 }
 
@@ -174,17 +174,17 @@ void EffectMeshManager::Render(const RenderContext& rc)
         if (!effect.render) continue;
         if (effect.isExpired) continue;
 
-        // 計算動畫進度 0.0 ~ 1.0
+        // アニメーションの進行度を計算（0.0～1.0）
         float progress = 0.0f;
         if (effect.desc.duration > 0.0f)
             progress = (std::clamp)(effect.currentTime / effect.desc.duration, 0.0f, 1.0f);
         else
             progress = 0.0f;
 
-        // 1. 半徑插值 (帶 Easing 效果，例如 EaseOutSin)
+        // 1. 半径を補間（EaseOutSin などの easing を適用）
         float currentRadius = Lerp(effect.desc.startRadius, effect.desc.endRadius, sinf(progress * DirectX::XM_PIDIV2));
 
-        // 2. 顏色與 Alpha 插值
+        // 2. 色と Alpha を補間
         DirectX::XMFLOAT4 currentColor;
         currentColor.x = Lerp(effect.desc.startColor.x, effect.desc.endColor.x, progress);
         currentColor.y = Lerp(effect.desc.startColor.y, effect.desc.endColor.y, progress);
@@ -193,10 +193,10 @@ void EffectMeshManager::Render(const RenderContext& rc)
 
         EffectParmsData liveParms = effect.liveEffectParms;
         liveParms.HDRIntensity = Lerp(effect.desc.effectParms.HDRIntensity, 1.0f, progress);
-        // 3. 更新時間參數給 Shader (例如噪音滾動)
+        // 3. 時間パラメーターを Shader に渡す（ノイズのスクロールなど）
         renderer->settime(effect.currentTime);
 
-        // 4. 發送給 Renderer
+        // 4. Renderer に渡す
         renderer->DrawSphere(effect.desc.position, currentRadius, currentColor, liveParms,
             effect.psTextureSRV.Get(), effect.vsTextureSRV.Get(), effect.desc.isHalfSphere);
 
@@ -211,7 +211,7 @@ void EffectMeshManager::DrawDebugGUI()
     if (ImGui::TreeNode("Effect Mesh Manager"))
     {
         // ---------------------------------------------------------
-        // 1. Presets 編輯區（修改 Preset 參數，下次 PlayEffectPreset 會使用新參數）
+        // 1. Preset の編集欄（パラメーターを変更すると、次回の PlayEffectPreset で使われる）
         // ---------------------------------------------------------
         if (ImGui::TreeNode("Presets Editor"))
         {
@@ -219,7 +219,7 @@ void EffectMeshManager::DrawDebugGUI()
             {
                 if (ImGui::TreeNode(presetName.c_str()))
                 {
-                    // 一鍵測試播放該 Preset (以玩家/原點位置)
+                    // ボタン 1 つで Preset を試しに再生（プレイヤー / 原点の位置）
                     if (ImGui::Button("Spawn Test Instance"))
                     {
                         PlayEffectMesh(desc);
@@ -236,7 +236,7 @@ void EffectMeshManager::DrawDebugGUI()
                     {
                         constexpr size_t PATH_BUF_SIZE = 512;
 
-                        // 定義載入與更新 Preset Texture 的通用 Lambda
+                        // Preset Texture の読み込みと更新に使う共通 Lambda を定義
                         auto loadTextureUI = [&](const char* label, const char* id, std::string& textureFileName, Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& srv)
                             {
                                 ImGui::PushID(id);
@@ -244,7 +244,7 @@ void EffectMeshManager::DrawDebugGUI()
                                 char pathBuf[PATH_BUF_SIZE] = "";
                                 strcpy_s(pathBuf, textureFileName.c_str());
 
-                                // 輔助 Lambda：負責呼叫 Renderer 載入貼圖
+                                // Renderer にテクスチャを読み込ませる補助 Lambda
                                 auto reloadSRV = [&](const char* path) {
                                     ID3D11Device* device = Graphics::Instance().GetDevice();
                                     EffectMeshRenderer* renderer = Graphics::Instance().GetEffectMeshRenderer();
@@ -254,14 +254,14 @@ void EffectMeshManager::DrawDebugGUI()
                                     }
                                     };
 
-                                // 1. 文字輸入框 (按下 Enter 時更新並載入貼圖)
+                                // 1. テキスト入力欄（Enter を押すと更新してテクスチャを読み込む）
                                 if (ImGui::InputText(label, pathBuf, PATH_BUF_SIZE, ImGuiInputTextFlags_EnterReturnsTrue))
                                 {
                                     textureFileName = pathBuf;
                                     reloadSRV(pathBuf);
                                 }
 
-                                // 如果點擊輸入框外導致 Lose Focus，也同步更新檔案路徑
+                                // 入力欄の外をクリックしてフォーカスを失った場合も、ファイルパスを更新
                                 if (ImGui::IsItemDeactivatedAfterEdit())
                                 {
                                     textureFileName = pathBuf;
@@ -269,7 +269,7 @@ void EffectMeshManager::DrawDebugGUI()
 
                                 ImGui::SameLine();
 
-                                // 2. 檔案選擇視窗 (Browse Button)
+                                // 2. ファイル選択ウィンドウ（Browse Button）
                                 if (ImGui::Button("Browse"))
                                 {
                                     if (OpenFileFromWindow(pathBuf, static_cast<int>(PATH_BUF_SIZE)))
@@ -281,26 +281,26 @@ void EffectMeshManager::DrawDebugGUI()
 
                                 ImGui::SameLine();
 
-                                // 3. 手動重新載入按鈕 (Reload Button)
+                                // 3. 手動で再読み込みするボタン（Reload Button）
                                 if (ImGui::Button("Reload"))
                                 {
                                     reloadSRV(textureFileName.c_str());
                                 }
 
-                                // 顯示目前 SRV 狀態
+                                // 現在の SRV 状態を表示
                                 ImGui::Text("  Status: %s", srv ? "Loaded" : "Null / Missing");
 
                                 ImGui::PopID();
                             };
 
-                        // 呼叫方式：傳入 Preset (desc) 裡面的路徑與 SRV
+                        // 使い方: Preset（desc）のパスと SRV を渡す
                         loadTextureUI("PS Noise", "PSNoise", desc.psTextureFileName, desc.psTextureSRV);
                         loadTextureUI("VS Noise", "VSNoise", desc.vsTextureFileName, desc.vsTextureSRV);
 
                         ImGui::TreePop();
                     }
 
-                    // Shader 參數直接改 Preset 的 effectParms
+                    // Shader パラメーターは Preset の effectParms を直接変更
                     EffectParmsData& parms = desc.effectParms;
                     if (ImGui::TreeNode("Shader Parameters"))
                     {

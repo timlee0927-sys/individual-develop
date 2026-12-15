@@ -302,7 +302,7 @@ bool Collision::IntersectAABBvsAABB(
         (extendA.z + extendB.z) -
         fabsf(centreB.z - centreA.z);
 
-    // 沒有碰撞
+    // 衝突なし
     if (overlapX <= 0.0f ||
         overlapY <= 0.0f ||
         overlapZ <= 0.0f)
@@ -312,7 +312,7 @@ bool Collision::IntersectAABBvsAABB(
 
     outPositionB = centreB;
 
-    // 最小穿透軸(MTV)
+    // 最小貫通軸（MTV）
     if (overlapX < overlapY && overlapX < overlapZ)
     {
         if (centreB.x > centreA.x)
@@ -348,22 +348,22 @@ bool Collision::IntersectOBBvsOBB(
     DirectX::XMFLOAT3& outPositionB)
 {
 
-    // ---- 各自的本地軸 ----
-    // A的軸
+    // ---- それぞれの local 軸 ----
+    // A の軸
     DirectX::XMFLOAT3 axisA[2] =
     {
-        { cosf(angleA), 0, -sinf(angleA) }, // A的右軸
-        { sinf(angleA), 0,  cosf(angleA) }  // A的前軸
+        { cosf(angleA), 0, -sinf(angleA) }, // A の右軸
+        { sinf(angleA), 0,  cosf(angleA) }  // A の前方軸
     };
 
-    // B的軸
+    // B の軸
     DirectX::XMFLOAT3 axisB[2] =
     {
-        { cosf(angleB), 0, -sinf(angleB) }, // B的右軸
-        { sinf(angleB), 0,  cosf(angleB) }  // B的前軸
+        { cosf(angleB), 0, -sinf(angleB) }, // B の右軸
+        { sinf(angleB), 0,  cosf(angleB) }  // B の前方軸
     };
 
-    // ---- 中心距離向量 ----
+    // ---- 中心間の距離ベクトル ----
     DirectX::XMFLOAT3 d =
     {
         centreB.x - centreA.x,
@@ -371,8 +371,8 @@ bool Collision::IntersectOBBvsOBB(
         centreB.z - centreA.z
     };
 
-    // ---- SAT: 4條軸都要測試 ----
-    // A的2軸 + B的2軸
+    // ---- 4 本の軸すべてをテスト ----
+    // A の 2 本の軸 + B の 2 本の軸
     DirectX::XMFLOAT3 axes[4] = { axisA[0], axisA[1], axisB[0], axisB[1] };
 
     float minOverlap = FLT_MAX;
@@ -382,26 +382,26 @@ bool Collision::IntersectOBBvsOBB(
     {
         DirectX::XMFLOAT3& ax = axes[i];
 
-        // 投影中心距離到軸
+        // 中心間距離を軸に投影
         float dProj = d.x * ax.x + d.z * ax.z;
 
-        // A投影半徑
+        // A の投影半径
         float rA =
             extendA.x * fabsf(axisA[0].x * ax.x + axisA[0].z * ax.z) +
             extendA.z * fabsf(axisA[1].x * ax.x + axisA[1].z * ax.z);
 
-        // B投影半徑
+        // B の投影半径
         float rB =
             extendB.x * fabsf(axisB[0].x * ax.x + axisB[0].z * ax.z) +
             extendB.z * fabsf(axisB[1].x * ax.x + axisB[1].z * ax.z);
 
         float overlap = (rA + rB) - fabsf(dProj);
 
-        // 有分離軸 = 無碰撞
+        // 分離軸がある = 衝突なし
         if (overlap <= 0.0f)
             return false;
 
-        // 記錄最小穿透軸
+        // 最小貫通軸を記録
         if (overlap < minOverlap)
         {
             minOverlap = overlap;
@@ -410,7 +410,7 @@ bool Collision::IntersectOBBvsOBB(
         }
     }
 
-    // ---- 有碰撞，推出 B ----
+    // ---- 衝突発生、B を押し出す ----
     outPositionB =
     {
         centreB.x + minAxis.x * minOverlap,
@@ -423,7 +423,7 @@ bool Collision::IntersectOBBvsOBB(
 
 bool Collision::RayIntersectsSphere(
     const DirectX::XMFLOAT3& rayStart,
-    const DirectX::XMFLOAT3& rayDir,   // 必須 normalize
+    const DirectX::XMFLOAT3& rayDir,   // normalize すること
     const DirectX::XMFLOAT3& sphereCenter,
     float sphereRadius,
     float& outDistance)
@@ -439,14 +439,14 @@ bool Collision::RayIntersectsSphere(
     float b = DirectX::XMVectorGetX(DirectX::XMVector3Dot(m, D));
     float c = DirectX::XMVectorGetX(DirectX::XMVector3Dot(m, m)) - sphereRadius * sphereRadius;
 
-    // 如果 ray 起點已經在球內
+    // ray の始点がすでに球の内部にある場合
     if (c <= 0.0f)
     {
         outDistance = 0.0f;
         return true;
     }
 
-    // 如果射線方向離開球體
+    // レイの方向が球から外へ向かっている場合
     if (b > 0.0f)
         return false;
 

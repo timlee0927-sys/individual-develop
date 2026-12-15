@@ -193,12 +193,12 @@ void CameraController::ApplyTransition(float elapsedTime, DirectX::XMFLOAT3& eye
 {
     if (!transition.active) return;
 
-    // Player 中心
+    // Player の中心
     const DirectX::XMVECTOR pivot = DirectX::XMVectorAdd(
         DirectX::XMLoadFloat3(&normalSetting.charPos),
         DirectX::XMVectorSet(0.0f, normalSetting.height, 0.0f, 0.0f));
 
-    // Player 移動時，起始 Camera 跟隨移動
+    // Player の移動時は、開始位置から Camera を追従させる
     const DirectX::XMVECTOR playerDelta = DirectX::XMVectorSubtract(
         DirectX::XMLoadFloat3(&normalSetting.charPos),
         DirectX::XMLoadFloat3(&transition.playerOrigin));
@@ -212,17 +212,17 @@ void CameraController::ApplyTransition(float elapsedTime, DirectX::XMFLOAT3& eye
     const DirectX::XMVECTOR goalEye = DirectX::XMLoadFloat3(&eye);
     const DirectX::XMVECTOR goalFocus = DirectX::XMLoadFloat3(&focus);
 
-    // 相對 Player 嘅 Camera 位置
+    // Player に対する Camera の相対位置
     DirectX::XMFLOAT3 start, goal;
     DirectX::XMStoreFloat3(&start,DirectX::XMVectorSubtract(fromEye, pivot));
     DirectX::XMStoreFloat3(&goal,DirectX::XMVectorSubtract(goalEye, pivot));
 
-    // 水平旋轉角度
+    // 水平方向の回転角
     const float startYaw = std::atan2(start.x, start.z);
     const float goalYaw = std::atan2(goal.x, goal.z);
     const float yawDelta = WrapAngle(goalYaw - startYaw);
 
-    // 根據旋轉角度決定最短 Transition 時間
+    // 回転角に応じて最短の Transition 時間を決める
     if (transition.primeGoal)
     {
         const float maxRate = DirectX::XMConvertToRadians(
@@ -242,14 +242,14 @@ void CameraController::ApplyTransition(float elapsedTime, DirectX::XMFLOAT3& eye
     // SmootherStep
     const float blend = t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f);
 
-    // Camera 水平距離
+    // Camera の水平距離
     const float startRadius = std::sqrt(start.x * start.x + start.z * start.z);
     const float goalRadius = std::sqrt(goal.x * goal.x + goal.z * goal.z);
     const float radius = startRadius + (goalRadius - startRadius) * blend;
 
-    // 沿 Player 旋轉
+    // Player を中心に回転
     const float yaw = startYaw + yawDelta * blend;
-    // 高度平滑
+    // 高さを平滑化
     const float height = start.y + (goal.y - start.y) * blend;
 
     const DirectX::XMVECTOR resultEye = DirectX::XMVectorAdd(pivot, 
@@ -259,7 +259,7 @@ void CameraController::ApplyTransition(float elapsedTime, DirectX::XMFLOAT3& eye
             std::cos(yaw) * radius,
             0.0f));
 
-    // Focus 平滑移動
+    // Focus を滑らかに移動
     const DirectX::XMVECTOR resultFocus = DirectX::XMVectorLerp(fromFocus, goalFocus, blend);
 
     DirectX::XMStoreFloat3(&eye, resultEye);
@@ -451,7 +451,7 @@ void CameraController::PlayFovKick(float deltaDegrees, float seconds)
     fovKick.remaining = fovKick.duration;
 }
 
-//防穿牆
+// 壁へのめり込みを防ぐ
 void CameraController::CameraAntiClipping(float elapsedTime, DirectX::FXMVECTOR pivot,
     DirectX::XMFLOAT3& eye, DirectX::XMFLOAT3& focus, bool keepFocus)
 {
@@ -479,11 +479,11 @@ void CameraController::CameraAntiClipping(float elapsedTime, DirectX::FXMVECTOR 
         (safeDistance - cameraPenetration.currentCameraDistance) *
         DampFactor(cameraPenetration.cameraRecoverSpeed, elapsedTime);
 
-    // 永遠不能超過安全距離
+    // 安全距離を超えない
     cameraPenetration.currentCameraDistance =
         std::clamp(cameraPenetration.currentCameraDistance, 0.0f, safeDistance);
 
-    // 最終鏡頭位置
+    // 最終的なカメラ位置
     DirectX::XMVECTOR safeEye = DirectX::XMVectorAdd(pivot,
         DirectX::XMVectorScale(direction, cameraPenetration.currentCameraDistance));
 
@@ -542,7 +542,7 @@ void CameraController::UpdateExecutionCamera(float elapsedTime)
     const auto player = Player::Instance().GetPosition();
     const auto weakPoint = Boss::Instance().GetStunPoint();
 
-    // 對準 Player 與 Boss 弱點之間
+    // Player と Boss の弱点の中間に向ける
     DirectX::XMFLOAT3 targetFocus = {
         player.x * 0.4f + weakPoint.x * 0.6f,
 
@@ -552,7 +552,7 @@ void CameraController::UpdateExecutionCamera(float elapsedTime)
         player.z * 0.4f + weakPoint.z * 0.6f
     };
 
-    // Camera 位於兩者側後方
+    // Camera を両者の側面後方に配置
     DirectX::XMFLOAT3 targetEye = {
         targetFocus.x
             - ec.forward.x * ec.backOffset
@@ -565,7 +565,7 @@ void CameraController::UpdateExecutionCamera(float elapsedTime)
             + ec.right.z * ec.sideOffset
     };
 
-    // 平滑切換
+    // 滑らかに切り替える
     float t = (std::clamp)(ec.elapsed / (std::max)(ec.blendDuration, 0.001f),0.0f,1.0f);
 
     t = t * t * (3.0f - 2.0f * t);
@@ -584,7 +584,7 @@ void CameraController::UpdateExecutionCamera(float elapsedTime)
 
     CameraShakeUpdate(elapsedTime, eye, focus);
 
-    // 使用原有防穿牆處理
+    // 従来の壁へのめり込み防止処理を使う
     const DirectX::XMVECTOR pivot = DirectX::XMVectorAdd(XMLoadFloat3(&player), DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 
     CameraAntiClipping(elapsedTime,pivot,eye,focus,true);
@@ -619,14 +619,14 @@ void CameraController::EndExecutionCamera()
 
 void CameraController::ResumeFromCutscene(float playerYaw)
 {
-    // 先保留 Cutscene 最後一幀的鏡頭
+    // Cutscene の最後のフレームのカメラ位置を維持
     lockOnParms.lockOn = false;
     lockOnParms.hasLockTarget = false;
     lockOnParms.targetUpdated = false;
 
     CaptureTransition();
 
-    // 下一個目標是 Player 背後
+    // 次の目標位置は Player の背後
     normalSetting.camYaw = normalSetting.camYawSmoothed = WrapAngle(playerYaw);
 
     normalSetting.upOffset = -8.0f;

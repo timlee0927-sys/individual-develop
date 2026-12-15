@@ -41,7 +41,7 @@ namespace Action
 void BossAnimation::Configure(CharacterAnimationController& animation)
 {
     m_animation = &animation;
-    //動作 key、glb clip 名、loop、root,速度、blend 秒數、播完下一個動作,In,Out,event
+    // 動作 key、glb clip 名、loop、root、速度、blend 時間、再生後の次の動作、In、Out、event
     // Locomotion ------------------------------------------------------------
     animation.AddAction({ .name = Action::Idle,    .clipName = "Anim_BattleIdle_7",       .loop = true,  .blendInSeconds = 0.30f });
     
@@ -155,7 +155,7 @@ void BossAnimation::Update(const BossAnimationInput& input)
 
         return;
     }
-    // 攻擊尚未播完時，AI 不可蓋掉動作。
+    // 攻撃アニメーションが終わるまでは、AI が動作を上書きできない。
     if (IsBusyAttack())
         return;
 

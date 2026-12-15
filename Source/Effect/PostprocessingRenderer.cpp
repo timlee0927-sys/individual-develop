@@ -60,7 +60,7 @@ void PostprocessingRenderer::TriggerImpulse(const PostProcessImpulse& impulse)
 
 void PostprocessingRenderer::Update(float elapsedTime)
 {
-	// 處理 Glitch 時間累加
+	// Glitch の時間を加算
 	const float dt = (std::max)(0.0f, elapsedTime);
 	const float glitchTime = glitchNoiseData.time + dt;
 
@@ -82,7 +82,7 @@ void PostprocessingRenderer::Update(float elapsedTime)
 		defaultColorGradingData.hueShift = currentImpulse.colorHueShift.value();;
 	}
 	
-	// 處理 Impulse 衝擊邏輯
+	// Impulse の衝撃処理を実行
 	if (currentImpulse.timer > 0.0f)
 	{
 		currentImpulse.timer -= elapsedTime;
@@ -145,7 +145,7 @@ void PostprocessingRenderer::Update(float elapsedTime)
 	}
 	else if (isDefaultSaved)
 	{
-		// 衝擊結束，還原至原本預設值
+		// 衝撃終了後、元の初期値に戻す
 		colorGradingData = defaultColorGradingData;
 		bloomData.luminanceExtractionData = defaultBloomData.luminanceExtractionData;
 		radialBlurData = defaultRadialBlurData;

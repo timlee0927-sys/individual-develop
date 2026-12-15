@@ -9,7 +9,7 @@ class ModelMessDivide
 {
 public:
 
-    // chunkSize = 每個 chunk 的世界空間大小
+    // chunkSize = 各 chunk のワールド空間サイズ
     static std::vector<Model::Mesh> Split(
         ID3D11Device* device,
         const Model::Mesh& srcMesh,

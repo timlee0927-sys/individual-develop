@@ -297,7 +297,7 @@ CutsceneData SceneGame::CreateEntranceCutscene()
 	const float fx = sinf(yaw);
 	const float fz = cosf(yaw);
 
-	// Player 向前行
+	// Player が前へ進む
 	DirectX::XMFLOAT3 playerEndPos = {
 		player.x + fx * 4.0f,
 		player.y,
@@ -334,13 +334,13 @@ CutsceneData SceneGame::CreateEntranceCutscene()
 	DirectX::XMFLOAT3 bossFocus = { boss.x, player.y + 1.5f, boss.z };
 	DirectX::XMFLOAT3 orbitCenter = { boss.x,boss.y + 1.0f,boss.z };
 
-	// Boss 正面 -> 側面（90°，同時升高）
+	// Boss の正面から側面へ（90°、同時に上昇）
 	const auto orbit90Eye = RotateOrbitEye(bossEye, orbitCenter, 90.0f, bossEye.y + 1.5f);
 
-	// Boss 後面（180° 位置）
+	// Boss の背後（180° の位置）
 	const auto bossBackEye = RotateOrbitEye(bossEye, orbitCenter, 180.0f, 3.0f);
 
-	// 從後面反方向轉 180°，回到正面
+	// 背後から反対方向へ 180° 回転し、正面に戻る
 	const auto bossReturnEye = RotateOrbitEye(bossBackEye, orbitCenter, -180.0f, bossEye.y);
 
 	// Camera Track

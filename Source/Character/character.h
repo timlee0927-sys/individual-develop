@@ -71,6 +71,7 @@ protected:
 
     };
     Transform Body;
+    Transform Monster;
 
     MovementComponent c_movementComp;
     CombatComponent c_combatComp;

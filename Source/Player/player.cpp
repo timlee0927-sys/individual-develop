@@ -22,12 +22,11 @@ void Player::Initialize(const AttackDatabase* attackDatabase, const GameModeConf
         Body.model = ResourceManager::Instance().LoadModel(device, "Data/Model/Player/Aurora.glb");
     }
 
-    //初期
+    // 初期状態
     {
         Body.scaleFactor = 0.6f;
         Body.position = { 19.261, 0.752, 1.269 };
         Body.angle = { 0, -1.554, 0 };
-        
         
     }
     // Movement
@@ -432,7 +431,7 @@ void Player::UpdateCutscene(float elapsedTime)
 
     m_playAnim.ProcessAnimationEvent();
 
-    // 由 CutsceneActorTrack 控制
+    // CutsceneActorTrack が制御
     (void)c_animation.ConsumeRootMotion();
 
     UpdateTransform();
@@ -501,7 +500,7 @@ void Player::InputMove(const PlayerInputState& inputState, float elapsedTime,
         if (std::fabs(m_smoothedMove.y) < 0.01f)
             m_smoothedMove.y = 0.0f;
 
-        // Dash 速度平滑
+        // Dash 速度を平滑化
         const float targetSpeed = playerStamina.isRunning
             ? m_inputComp.moveParams.runSpeed : m_inputComp.moveParams.walkSpeed;
         const float speedAlpha = 1.0f - std::exp(-dt / 0.12f);
@@ -521,14 +520,14 @@ void Player::UpdateRunning(const PlayerInputState& inputState,float elapsedTime)
 {
     playerStamina.isRunning = false;
 
-    // 放開 N，解除耐力耗盡鎖定
+    // N を離すとスタミナ切れのロックを解除
     if (!inputState.dashPressed)
     {
         playerStamina.runExhausted = false;
         return;
     }
 
-    // 沒有移動就不消耗 SP
+    // 移動していない場合は SP を消費しない
     const float moveLengthSq =
         inputState.moveVec.x * inputState.moveVec.x +
         inputState.moveVec.z * inputState.moveVec.z;
@@ -536,27 +535,27 @@ void Player::UpdateRunning(const PlayerInputState& inputState,float elapsedTime)
     if (moveLengthSq <= 0.20f * 0.20f)
         return;
 
-    // 空中或不能移動時不消耗
+    // 空中、または移動できない状態では消費しない
     if (!c_movementComp.MovementData.isGround || !m_playAnim.CanMove())
         return;
 
     if (playerStamina.runExhausted)
         return;
 
-    // 沒有 SP，停止跑步
+    // SP がなければ走るのを止める
     if (playerStamina.stamina <= 0.0f)
     {
         playerStamina.runExhausted = true;
         return;
     }
 
-    // 每秒消耗固定 SP
+    // 毎秒一定量の SP を消費
     const float cost = playerStamina.dashCost * (std::max)(0.0f, elapsedTime);
 
-    // 最後不足一幀消耗量時，只扣剩餘 SP
+    // 1 フレーム分の消費量に満たない場合は、残りの SP だけを消費
     ConsumeStamina((std::min)(cost, playerStamina.stamina));
 
-    // SP 用盡，強制停止跑步
+    // SP が尽きたら強制的に走るのを止める
     if (playerStamina.stamina <= 0.0f)
     {
         playerStamina.runExhausted = true;
@@ -594,7 +593,7 @@ void Player::InputJump(const PlayerInputState& inputState, float elapsedTime,
     }
     else
     {
-        c_movementComp.MovementData.gravity = -0.5f;        // 落地恢復
+        c_movementComp.MovementData.gravity = -0.5f;        // 着地後に回復
     }
 }
 
@@ -620,7 +619,7 @@ void Player::UpdateStamina(float elapsedTime)
 {
     if (m_playAnim.BlocksStaminaRecovery())
     {
-        // 等動作結束後再延遲回復
+        // 動作終了後、少し待ってから回復
         playerStamina.recoveryTimer = playerStamina.recoveryDelay;
         return;
     }
@@ -662,7 +661,7 @@ void Player::UpdateAnimation(const PlayerInputState& inputState, float elapsedTi
             float c = cosf(angleY);
             // forward = +Z, right = +X
             float localX = vx * c - vz * s; // 右
-            float localZ = vx * s + vz * c; // 前
+            float localZ = vx * s + vz * c; // 前方
             return { localX, localZ };
         };
     const bool canMove = m_playAnim.CanMove();
@@ -773,7 +772,7 @@ void Player::CollisionWeaponVsEnemy()
                 [this](const HitResult& res) {Boss::Instance().OnDamage(res); },
                 [this]() {Boss::Instance().OnDead(); });
 
-            // 記錄命中，避免同一個 Hit Window 重複扣血
+            // 同じ Hit Window で重複してダメージを与えないよう、命中を記録
             c_combatComp.RecordHitTarget(hit, bossPtr);
             c_combatComp.MarkHitboxCollision(hit);
 
@@ -840,9 +839,9 @@ void Player::OnDamage(const HitResult& hitResult)
         DirectX::XMStoreFloat3(&pushDirection, dir);
         if (hitResult.playerReactionType == PlayerHitReactionType::KnockBack)
         {
-            // dir 係角色實際被彈飛嘅方向
+            // dir はキャラクターが実際に吹き飛ばされる方向
 
-            // 按移動方向選擇 Knockback 動畫
+            // 移動方向に応じて Knockback アニメーションを選択
             if (fabsf(knockbackDot) > fabsf(knockbackSideDot))
             {
                 if (knockbackDot >= 0.0f)
@@ -870,7 +869,7 @@ void Player::OnDamage(const HitResult& hitResult)
         }
         else if (hitResult.playerReactionType == PlayerHitReactionType::NormalHit)
         {
-            // 普通 Hit：只有少量水平擊退，不彈飛
+            // 通常の Hit: 水平方向に少しだけノックバックし、吹き飛ばさない
             DirectX::XMFLOAT3 impulse =
             {
                 pushDirection.x * hitResult.impulseHorizonForce,
@@ -924,7 +923,7 @@ void Player::CollisionPlayerVsEnemy(float elapsedTime)
 
     //const auto& bossCapsules = Boss::Instance().GetHurtBox();
     const auto& bossCapsules = Boss::Instance().GetCombat().GetActiveCapsules();
-    // 同一幀內重複解算，處理兩個或以上相連的 Boss capsule。
+    // 同じフレーム内で複数回解決し、接触している 2 つ以上の Boss capsule に対応する。
     for (int iteration = 0; iteration < solverIterations; ++iteration)
     {
         DirectX::XMFLOAT3 bestPush = {};
@@ -940,7 +939,7 @@ void Player::CollisionPlayerVsEnemy(float elapsedTime)
                 if (bossBox.type != BoxType::Hurtbox) continue;
                 DirectX::XMFLOAT3 push{};
 
-                // A = Boss、B = Player，所以 push 是將 Player 推出 Boss 的方向
+                // A = Boss、B = Player。push は Player を Boss の外へ押し出す方向
                 if (!Collision::IntersectCapsuleVsCapsule(
                     bossBox.worldStart,bossBox.worldEnd,bossBox.radius,
                     playerBox.worldStart,playerBox.worldEnd,playerBox.radius,
@@ -948,16 +947,16 @@ void Player::CollisionPlayerVsEnemy(float elapsedTime)
                 {
                     continue;
                 }
-                // Player 只做地面 XZ 解算，不能改 Y
+                // Player は地面の XZ 方向だけを解決し、Y は変更しない
                 push.y = 0.0f;
 
                 const float pushLength = sqrtf(push.x * push.x + push.z * push.z);
 
-                // 完全是上下方向的接觸，不當作地面阻擋
+                // 上下方向だけの接触は、地面の移動を妨げるものとして扱わない
                 if (pushLength < epsilon)
                     continue;
 
-                // 先解最深的一個接觸，再重新檢查其他 capsule
+                // 最も深く接触しているものを先に解決し、他の capsule を再確認
                 if (pushLength > largestPushLength)
                 {
                     largestPushLength = pushLength;
@@ -980,7 +979,7 @@ void Player::CollisionPlayerVsEnemy(float elapsedTime)
 
         c_movementComp.MoveAndSlide(Body.position,bestPush, false, elapsedTime, [this]() { OnLanding(); });
 
-        // Player 移了後，下一輪要用新位置再檢查 Boss capsule
+        // Player の移動後、次の反復では新しい位置を使って Boss capsule を再確認
         UpdateTransform();
         Body.model->UpdateTransform(Body.transform);
         c_combatComp.SyncCapsulePositions(Body.model,Body.transform);
@@ -1021,10 +1020,10 @@ bool Player::CounterAttack(const DirectX::XMFLOAT3& bossPosition)
 
     float dot = DirectX::XMVectorGetX(DirectX::XMVector3Dot(forward, toBoss));
 
-    // dot <-1.0 -> 360度
+    // dot < -1.0 -> 360 度
     if (dot < 0.4f) return false;
 
-    // 成功防反，一次窗口只成功一次
+    // パリィ成功は 1 つの window につき 1 回だけ
     executionParms.counterWindowRemaining = 0.0f;
     executionParms.counterSucceeded = true;
     ConsumeStamina(-playerStamina.counterCost);
@@ -1067,7 +1066,7 @@ void Player::UpdateExecution(const PlayerInputState& inputState)
 
             c_movementComp.CancelBraking();
             
-            // 清除舊動作殘留嘅位移
+            // 前の動作から残った移動量をクリア
             animationFactor.rootMotionMove = {};
             Boss::Instance().BeginExecution();
             
@@ -1262,7 +1261,7 @@ void Player::RenderDebugPrimitive(const RenderContext& rc, ShapeRenderer* render
     Character::RenderDebugPrimitive(rc, renderer);
     
     m_physicsBoneComp.RenderDebugPrimitive(rc, renderer);
-    //hurtbox描画
+    // hurtbox を描画
     c_combatComp.RenderDebugCapsule(renderer);
     renderer->Render(dc, rc.view, rc.projection);
 }

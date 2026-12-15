@@ -74,17 +74,17 @@ void GamePad::Update()
 	}
 	else
 	{
-		// DirectX XInput 讀唔到時，使用 SDL3 for switch controller
+		// DirectX XInput で読み取れない場合は、SDL3 を使って Switch コントローラーを扱う
 		SDL_UpdateGamepads();
 
-		// 檢查手掣有冇斷線
+		// コントローラーが切断されていないか確認
 		if (sdlPad && !SDL_GamepadConnected(sdlPad))
 		{
 			SDL_CloseGamepad(sdlPad);
 			sdlPad = nullptr;
 		}
 
-		// 尋找並開啟手掣
+		// コントローラーを検索して開く
 		if (!sdlPad)
 		{
 			int count = 0;
@@ -121,7 +121,7 @@ void GamePad::Update()
 			if (pressed(SDL_GAMEPAD_BUTTON_SOUTH))				newButtonState |= BTN_B;
 			if (pressed(SDL_GAMEPAD_BUTTON_NORTH))				newButtonState |= BTN_X;
 			if (pressed(SDL_GAMEPAD_BUTTON_WEST))				newButtonState |= BTN_Y;
-			//  十字鍵/JoyCon 
+			// 十字キー / JoyCon
 			if (pressed(SDL_GAMEPAD_BUTTON_DPAD_UP))			newButtonState |= BTN_UP;
 			if (pressed(SDL_GAMEPAD_BUTTON_DPAD_DOWN))			newButtonState |= BTN_DOWN;
 			if (pressed(SDL_GAMEPAD_BUTTON_DPAD_LEFT))			newButtonState |= BTN_LEFT;
@@ -145,8 +145,8 @@ void GamePad::Update()
 			if (triggerL > 0.12f) newButtonState |= BTN_LEFT_TRIGGER;
 			if (triggerR > 0.12f) newButtonState |= BTN_RIGHT_TRIGGER;
 
-			// ===== 搖桿輸入 =====
-			// SDL3 Y 軸向下為正，因此反轉
+			// ===== スティック入力 =====
+			// SDL3 は Y 軸の下方向が正なので、符号を反転
 			axisLx = SDL_GetGamepadAxis(sdlPad, SDL_GAMEPAD_AXIS_LEFTX) / 32768.0f;
 			axisLy = -SDL_GetGamepadAxis(sdlPad, SDL_GAMEPAD_AXIS_LEFTY) / 32768.0f;
 			axisRx = SDL_GetGamepadAxis(sdlPad, SDL_GAMEPAD_AXIS_RIGHTX) / 32768.0f;

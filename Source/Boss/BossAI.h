@@ -96,13 +96,13 @@ private:
         float cooldown = 0.0f;
         float attackInterval = 0.1f; 
 
-        bool  isHeavyAttack = false;     // 是否為重招 (用嚟扣/減壓迫值或做衰減)
+        bool  isHeavyAttack = false;     // 強攻撃かどうか（圧力値の減少や減衰に使用）
 
         std::vector<AngleRange> angleRanges;
 
         std::string actionName;
         std::vector<ComboLink> followUps;
-        float comboEndWeight = 1.0f; //隨機結束 Combo 的機率, 0.0f為一定可接combo
+        float comboEndWeight = 1.0f; // Combo をランダムに終了する確率。0.0f の場合は必ず次の Combo に続く
         bool canStartCombo = true;
 
         float lastUsedTime = -99999.0f;
@@ -119,7 +119,7 @@ private:
     {
         std::vector<BossAIActionCandidate*> reachable;
         std::vector<float> effectiveWeights;
-        std::vector<float> targetDistances; // 每個候選對應嘅實際目標距離
+        std::vector<float> targetDistances; // 各候補に対応する実際の目標距離
     };
 
     std::vector<BossAIActionCandidate> candidates;
@@ -128,14 +128,14 @@ private:
     BossIntent m_pendingIntent = BossIntent::Idle;
 
     bool m_IsAttacking = false;
-    float m_attackIntervalTimer = 0.0f; // 攻擊之間的間隔計時器
+    float m_attackIntervalTimer = 0.0f; // 攻撃間の待ち時間を計るタイマー
 
     
 
-    float m_chaseDistance = 15.0f; // 超過這距離,就算有符合距離的skill都不會追擊
+    float m_chaseDistance = 15.0f; // この距離を超えると、条件に合う skill があっても追跡しない
 
     BossIntent m_lastAttackIntent = BossIntent::Idle;
-    int m_consecutiveAttackCount = 0;  //相同攻擊限額
+    int m_consecutiveAttackCount = 0;  // 同じ攻撃の使用上限
 
     struct TacticalReposition
     {
@@ -146,16 +146,16 @@ private:
         float MinTravel = 0.12f; //Reposition gap
         float MaxTravel = 0.4f; 
 
-        // 防止長時間追住同一個攻擊目標
+        // 同じ攻撃目標を長時間追い続けるのを防ぐ
         float StartTime = 0.0f;
         float Timeout = 3.0f;
         float InitialDistanceGap = 0.0f;
         float InitialAngleGap = 0.0f;
         bool HadReadyAttack = false;
         const char* LastCancelReason = "None";
-        float RetryDelay = 0.45f; //變招後既CD
-        float MinCommitTime = 0.30f; //變招最低移動時間
-        //變招條件
+        float RetryDelay = 0.45f; // 攻撃変更後の CD
+        float MinCommitTime = 0.30f; // 攻撃を変更するまでに必要な最短移動時間
+        // 攻撃変更の条件
         float DistanceLossMargin = 0.75f; 
         float AngleLossMargin = 35.0f;
     }tacticalReposition;
@@ -163,9 +163,9 @@ private:
     struct ComboParms
     {
         //normal attack
-        bool comboChecked = false; // 每次攻擊只判斷一次
+        bool comboChecked = false; // 各攻撃につき一度だけ判定する
         int comboHits = 0;
-        int maxComboHits = 3;       // 初期最多兩擊
+        int maxComboHits = 3;       // 最初は最大 2 回攻撃
 
         //jump attack
         bool jumpChainActive = false;

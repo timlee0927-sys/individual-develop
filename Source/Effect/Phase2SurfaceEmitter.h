@@ -11,13 +11,13 @@ struct Phase2ParticleEmitter
     DirectX::XMFLOAT3 normal{ 0, 1, 0 };
 };
 
-//計算本幀粒子數量
+// このフレームに生成するパーティクル数を計算
 class Phase2EmissionClock
 {
 public:
     void Reset() { carry = {}; }
 
-    //控制粒子生成速度
+    // パーティクルの生成速度を調整
     std::array<int, 3> Tick(float dt, bool enabled, const std::array<float, 3>& rates)
     {
         std::array<int, 3> counts{};
@@ -35,7 +35,7 @@ private:
     std::array<double, 3> carry{};
 };
 
-// 從 Boss 模型表面取得粒子生成位置
+// Boss モデルの表面からパーティクルの生成位置を取得
 class Phase2SurfaceEmitter
 {
 public:
@@ -76,7 +76,7 @@ public:
                 const DirectX::XMVECTOR p2 = DirectX::XMLoadFloat3(&mesh.vertices[c].position);
                 DirectX::XMVECTOR length1 = DirectX::XMVectorSubtract(p1, p0);
                 DirectX::XMVECTOR length2 = DirectX::XMVectorSubtract(p2, p0);
-                // 三角形面積
+                // 三角形の面積
                 const float area = 0.5f * DirectX::XMVectorGetX(DirectX::XMVector3Length(DirectX::XMVector3Cross(length1, length2)));
                 totalArea += area;
                 triangles.push_back({ m, { a, b, c }, totalArea });
@@ -85,7 +85,7 @@ public:
 
         if (triangles.empty()) return;
 
-        // 固定亂數，保持每次生成點分布一致
+        // 乱数を固定し、生成位置の分布を毎回同じにする
         uint32_t seed = 0x71ee20u;
 
         const auto random = [&seed]()
@@ -94,11 +94,11 @@ public:
                 return static_cast<float>(seed >> 8) / 16777216.0f;
             };
 
-        // 隨機選擇模型表面位置
+        // モデル表面の位置をランダムに選択
         count = (std::min)(count, size_t{ 128 });
         for (size_t i = 0; i < count; ++i)
         {
-            // 面積越大，越容易被選中
+            // 面積が大きいほど選ばれやすい
             const double target = totalArea * random();
             const auto tri = std::lower_bound(triangles.begin(), triangles.end(), target,
                 [](const Triangle& t, double value) { return t.endArea < value; });
@@ -128,7 +128,7 @@ public:
             DirectX::XMVECTOR normal = DirectX::XMVectorZero();
             bool valid = true;
 
-            // 使用三個頂點計算表面位置
+            // 3 つの頂点から表面上の位置を計算
             for (size_t i = 0; i < 3; ++i)
             {
                 uint32_t index = anchor.vertexIndices[i];
@@ -155,7 +155,7 @@ public:
             if (!valid)
                 continue;
 
-            // 修正無效法線
+            // 無効な法線を補正
             if (DirectX::XMVectorGetX(DirectX::XMVector3LengthSq(normal)) < 1e-8f)
             {
                 normal = DirectX::XMVectorSet(0, 1, 0, 0);
@@ -163,7 +163,7 @@ public:
 
             normal = DirectX::XMVector3Normalize(normal);
 
-            // 沿表面法線向外偏移
+            // 表面の法線に沿って外側へずらす
             Phase2ParticleEmitter emitter;
 
             DirectX::XMStoreFloat3(&emitter.position,
@@ -209,7 +209,7 @@ private:
 
         float totalWeight = 0.0f;
 
-        // 最多四條骨骼影響一個頂點
+        // 1 つの頂点に最大 4 本の bone が影響
         for (size_t i = 0; i < 4; ++i)
         {
             float weight = weights[i];
@@ -233,13 +233,13 @@ private:
             totalWeight += weight;
         }
 
-        // 有骨骼權重
+        // bone の weight がある
         if (totalWeight > 0.000001f)
         {
             position = DirectX::XMVectorScale(position, 1 / totalWeight);
             normal = DirectX::XMVectorScale(normal, 1 / totalWeight);
         }
-        // 無有效骨骼時使用 Mesh Transform
+        // 有効な bone がない場合は Mesh Transform を使う
         else
         {
             DirectX::XMMATRIX transform = mesh.node

@@ -67,8 +67,8 @@ void PostProcessManager::SetPostProcess(const std::string& presetName, DirectX::
     auto it = m_postProcess.find(presetName);
     if (it != m_postProcess.end())
     {
-        PostProcessImpulse impulse = it->second; // 複製一份參數
-        impulse.radialBlurPosition = pos;        // 動態注入 3D 位置
+        PostProcessImpulse impulse = it->second; // パラメーターを複製
+        impulse.radialBlurPosition = pos;        // 3D 位置を動的に反映
 
         Graphics::Instance().GetPostprocessingRenderer()->TriggerImpulse(impulse);
     }
@@ -79,10 +79,10 @@ void PostProcessManager::DrawDebugGUI()
     //PostProcess
     if (ImGui::TreeNode("Gameplay PostProcess"))
     {
-        // 遍歷所有在 Gameplay 中使用的 Preset
+        // Gameplay 中に使うすべての Preset を走査
         for (auto& [name, impulse] : m_postProcess)
         {
-            if (ImGui::TreeNode(name.c_str())) // 每個技能名稱開一個樹狀目錄
+            if (ImGui::TreeNode(name.c_str())) // 各技の名前ごとにツリー項目を作成
             {
                 ImGui::DragFloat("Duration", &impulse.duration, 0.1f, 0.1f, 3.0f, "%.2f s");
 
@@ -110,7 +110,7 @@ void PostProcessManager::DrawDebugGUI()
                     ImGui::DragFloat("colorBrightness", &impulse.colorBrightness.value(), 0.01, 0.0f, 2.0f);
                 }
 
-                // Bloom 控制
+                // Bloom の制御
                 bool hasBloom = impulse.bloomIntensity.has_value();
                 if (ImGui::Checkbox("Enable Bloom", &hasBloom))
                 {
@@ -131,7 +131,7 @@ void PostProcessManager::DrawDebugGUI()
                     ImGui::DragFloat("Bloom Threshold", &impulse.bloomThreshold.value(), 0.01,0.0f, 1.0f);
                 }
 
-                // Radial Blur 控制
+                // Radial Blur の制御
                 bool hasBlur = impulse.radialBlurStrength.has_value();
                 if (ImGui::Checkbox("Enable Radial Blur", &hasBlur))
                 {
@@ -152,7 +152,7 @@ void PostProcessManager::DrawDebugGUI()
                     ImGui::SliderFloat("Radial Radius", &impulse.radialBlurRadius.value(), 0.0f, 5000.0f);
                 }
 
-                // Vignette 控制
+                // Vignette の制御
                 bool hasVignette = impulse.vignetteStrength.has_value();
                 if (ImGui::Checkbox("Enable Vignette", &hasVignette))
                 {

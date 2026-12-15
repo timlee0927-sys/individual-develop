@@ -96,18 +96,18 @@ void ParticleRender::init()
 {
 	ID3D11Device* device = Graphics::Instance().GetDevice();
 	
-    //沙塵
+    // 砂ぼこり
 	LoadParticle(device, dustParticles, "Data\\Particle\\T_Smoke_D.png", 1, 1, 3000);
 
-	// player打中後的煙霧
+	// Player に命中した後の煙
 	LoadParticle(device, hitSmokeParticles, "Data\\Particle\\T_Smoke_D.png", 1, 1, 300);
-	// player打中後的碎屑／火花
+	// Player に命中した後の破片 / 火花
 	LoadParticle(device, hitDebrisParticles, "Data\\Particle\\ki2.png", 2, 2, 600);
 
 	LoadParticle(device, executionBurstFlashParticles,"Data/Particle/Particle_Soft.png", 1, 1, 16);
 	LoadParticle(device, executionBurstSparkParticles,"Data/Particle/Particle_Soft.png", 1, 1, 512);
 
-	// boss砸地碎石 
+	// Boss が地面を叩いたときの破片
 	LoadParticle(device, slamDebrisParticles, "Data\\Particle\\T_GenericChunks.PNG", 3, 3, 1000);
 	// big Rock
 	LoadParticle(device, slamRockParticles, "Data\\Particle\\T_Stones2x2.PNG", 2, 2, 1000);
@@ -221,7 +221,7 @@ void ParticleRender::UpdateWind(float elapsedTime)
 	{
 		windSystem.windChangeTime = 0.0f;
 
-		// 隨機新風向（水平面，Y 很小）
+		// 水平面に新しい風向きをランダムに設定（Y はごく小さく）
 		float angle = RandomRange(0.0f,DirectX::XM_2PI);
 		float str = RandomRange(0.5f,1.5f);
 
@@ -229,12 +229,12 @@ void ParticleRender::UpdateWind(float elapsedTime)
 		windSystem.targetWindDir.y = 0.0f;
 		windSystem.targetWindDir.z = sinf(angle) * str;
 
-		// 偶爾來一陣強風
+		// ときどき強い風を吹かせる
 		if (rand() % 5 == 0)
 		{
 			windSystem.targetWindDir.x *= 2.5f;
 			windSystem.targetWindDir.z *= 2.5f;
-			windSystem.windChangeDuration = 1.0f; // 強風短暫
+			windSystem.windChangeDuration = 1.0f; // 強風は短時間だけ続く
 		}
 		else
 		{
@@ -242,7 +242,7 @@ void ParticleRender::UpdateWind(float elapsedTime)
 		}
 	}
 
-	// 風向平滑插值（lerp），不要突然跳變
+	// 風向きを滑らかに補間（lerp）し、急変を防ぐ
 	float lerpSpeed = 0.8f * elapsedTime;
 	windSystem.windDirection.x += (windSystem.targetWindDir.x - windSystem.windDirection.x) * lerpSpeed;
 	windSystem.windDirection.y += (windSystem.targetWindDir.y - windSystem.windDirection.y) * lerpSpeed;
@@ -298,14 +298,14 @@ void ParticleRender::EmitArenaDust(const DirectX::XMFLOAT3& arenaCenter,float el
 	if (arenaDust.dustEmitTimer < arenaDust.dustInterval) return;
 	arenaDust.dustEmitTimer = 0.0f;
 
-	// 分格噴發：把圓形場地分成若干格，輪流在不同格子噴
+	// 格子状に噴出: 円形のステージを複数の区画に分け、順番に噴出させる
 	const int gridCount = 16; 
 	arenaDust.gridIndex = (arenaDust.gridIndex + 1) % gridCount;
 
 	float sectorAngle = (float)arenaDust.gridIndex / gridCount * DirectX::XM_2PI;
 	float sectorRadius = arenaDust.dustRadius * RandomRange(0.3f, 0.9f);
 
-	// 在這個格子附近小範圍隨機
+	// この区画の近くに小さなランダム位置を設定
 	DirectX::XMFLOAT3 sectorCenter;
 	sectorCenter.x = arenaCenter.x + cosf(sectorAngle) * sectorRadius;
 	sectorCenter.y = arenaCenter.y;
@@ -314,26 +314,26 @@ void ParticleRender::EmitArenaDust(const DirectX::XMFLOAT3& arenaCenter,float el
 	for (int i = 0; i < arenaDust.dustEmitCount; i++)
 	{
 		DirectX::XMFLOAT3 p;
-		// 在格子中心附近小範圍散開
+		// 区画の中心付近にランダムに広げる
 		p.x = sectorCenter.x + RandomRange(-5.0f, 5.0f);
 		p.y = sectorCenter.y + 0.05f;
 		p.z = sectorCenter.z + RandomRange(-5.0f, 5.0f);
 
-		// 初速非常小，主要靠風飄
+		// 初速は非常に小さくし、主に風で漂わせる
 		float windBias = 0.8f;
 		DirectX::XMFLOAT3 v;
 		v.x = RandomRange(-0.1f, 0.1f) + windSystem.windDirection.x * windBias;
-		v.y = 0.02f + RandomRange(0.0f, 0.05f); // 極緩慢上升
+		v.y = 0.02f + RandomRange(0.0f, 0.05f); // ごくゆっくり上昇
 		v.z = RandomRange(-0.1f, 0.1f) + windSystem.windDirection.z * windBias;
 
-		DirectX::XMFLOAT3 f = { 0.0f, arenaDust.dustUpForce * 0.3f, 0.0f }; // 浮力極小
+		DirectX::XMFLOAT3 f = { 0.0f, arenaDust.dustUpForce * 0.3f, 0.0f }; // 浮力はごく小さい
 
 		float life = arenaDust.dustLife + RandomRange(0.0f, 3.0f);
 		float sizeStart = arenaDust.dustSizeStart + RandomRange(0.0f, 2.0f);
 		float sizeEnd = arenaDust.dustSizeEnd + RandomRange(0.0f, 10.0f);
 		float alpha = arenaDust.dustAlpha + RandomRange(0.0f, 0.03f);
 		if (alpha > arenaDust.dustAlphaMax) alpha = arenaDust.dustAlphaMax;
-		float rotSpd = 0.02f + RandomRange(0.0f, 0.05f); // 極慢轉
+		float rotSpd = 0.02f + RandomRange(0.0f, 0.05f); // ごくゆっくり回転
 
 		int texType = rand() % 4;
 		dustParticles->setSmoke(texType, life, p, v, f,
@@ -416,12 +416,12 @@ void ParticleRender::EmitTreeHitImpact(const DirectX::XMFLOAT3& position,
 
 	if (!treeHitImpact.enable) return;
 
-	// Boss 表面向外的方向
+	// Boss の表面から外側へ向かう方向
 	DirectX::XMFLOAT3 outward = NormalizeSafe(impactDirection, { 0.0f, 0.0f, 1.0f });
 	DirectX::XMFLOAT3 slashDir = NormalizeSafe(slashDirection, { 0.0f, -1.0f, 0.0f });
 	DirectX::XMFLOAT3 side = NormalizeSafe(Cross(slashDir, outward), { 1.0f, 0.0f, 0.0f });
 
-	// 煙霧：命中點附近短暫膨脹
+	// 煙: 命中位置の近くで短時間膨張
 	for (int i = 0; i < treeHitImpact.smokeCount; ++i)
 	{
 		DirectX::XMFLOAT3 spawnPosition =
@@ -452,7 +452,7 @@ void ParticleRender::EmitTreeHitImpact(const DirectX::XMFLOAT3& position,
 			(std::max)(life, 0.01f),
 			spawnPosition,
 			velocity,
-			{ 0.0f, 0.12f, 0.0f }, // 輕微上飄
+			{ 0.0f, 0.12f, 0.0f }, // わずかに上昇
 			treeHitImpact.smokeStartSize * RandomRange(0.85f, 1.15f),
 			treeHitImpact.smokeEndSize * RandomRange(0.85f, 1.15f),
 			treeHitImpact.smokeAlpha * RandomRange(0.75f, 1.00f),
@@ -460,14 +460,14 @@ void ParticleRender::EmitTreeHitImpact(const DirectX::XMFLOAT3& position,
 			treeHitImpact.smokeColor);
 	}
 
-	// 木屑：沿劈砍方向形成一條帶狀散落，而非中心爆炸
+	// 木片: 中心で爆発させず、斬撃方向に沿って帯状に飛び散らせる
 	for (int i = 0; i < treeHitImpact.debrisCount; ++i)
 	{
-		// 沿劈砍路徑向後拉出一段
+		// 斬撃の経路に沿って後方へ伸ばす
 		const float behindDistance = RandomRange(0.0f, 0.32f);
-		// 在劈砍平面兩側散開
+		// 斬撃面の両側へ広げる
 		const float sideOffset = RandomRange(-0.10f, 0.10f);
-		// 稍微向 Boss 表面外側偏移
+		// Boss の表面から少し外側へずらす
 		const float outwardOffset = RandomRange(0.00f, 0.04f);
 
 		DirectX::XMFLOAT3 spawnPosition =
@@ -492,13 +492,13 @@ void ParticleRender::EmitTreeHitImpact(const DirectX::XMFLOAT3& position,
 
 		DirectX::XMFLOAT3 velocity =
 		{
-			// 主方向：沿劈砍方向
+			// 主方向: 斬撃方向に沿う
 			slashDir.x * slashSpeed +
 
-			// 少量由 Boss 表面向外
+			// 一部を Boss の表面から外側へ向ける
 			outward.x * RandomRange(0.15f, 0.55f) +
 
-			// 兩側扇形散開
+			// 両側へ扇状に広げる
 			side.x * RandomRange(-0.45f, 0.45f),
 
 			slashDir.y * slashSpeed +
@@ -691,7 +691,7 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
     scaledDebris.rockSize *= scale; scaledRocks.rockSize *= scale;
 	if (!scaledDust.enable) return;
 
-	// 地面碎石向四周噴飛 (Rock Chunks) 
+	// 地面の岩を四方へ飛ばす（Rock Chunks）
 	{
 			auto EmitRocks = [&](particle_system* particles, int textureCount,const GroundSlamRock& params)
 				{
@@ -700,14 +700,14 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 
 					for (int i = 0; i < params.rockCount; ++i)
 					{
-						// 在 XZ 平面上半球形 (Hemisphere) 隨機開花散開
+						// XZ 平面上で半球状にランダムに広がる（Hemisphere）
 						float angle = RandomRange(0.0f, DirectX::XM_2PI);
 
 						float speed = RandomRange(
 							params.rockSpeedMin,
 							params.rockSpeedMax); 
 
-						float upSpeed = RandomRange(3.0f, 8.0f); // 強烈向上炸開
+						float upSpeed = RandomRange(3.0f, 8.0f); // 勢いよく上方へ飛ばす
 
 						DirectX::XMFLOAT3 velocity =
 						{
@@ -716,7 +716,7 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 							sinf(angle) * speed
 						};
 
-						// 稍微在砸地點周圍隨機偏移
+						// 地面を叩いた位置の周囲で少しランダムにずらす
 						DirectX::XMFLOAT3 spawnPos =
 						{
 							position.x + RandomRange(-0.2f, 0.2) * scale,
@@ -737,7 +737,7 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 							velocity,
 							{ 0.0f, params.gravity, 0.0f },
 							rockSize,
-							rockSize * 0.8f, // 石頭飛出時大小變化不大
+							rockSize * 0.8f, // 飛び出す岩のサイズはあまり変えない
 							1.0f,
 							RandomRange(2.0f, 6.0f),
 							params.rockColor,
@@ -749,7 +749,7 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 			EmitRocks(slamRockParticles.get(), 4, scaledRocks);
 		}
 
-	// 衝擊煙塵擴散 (Dust Cloud Burst) 
+	// 衝撃による煙が広がる（Dust Cloud Burst）
 	if (hitSmokeParticles)
 	{
 		for (int i = 0; i < scaledDust.dustCount; ++i)
@@ -757,10 +757,10 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 			float angle = RandomRange(0.0f, 6.28318f);
 			float speed = RandomRange(1.0f, 3.5f) * scale;
 
-			// 煙塵主要沿著地面向四周推開
+			// 煙を主に地面に沿って四方へ押し広げる
 			DirectX::XMFLOAT3 velocity = {
 				cosf(angle) * speed,
-				RandomRange(0.2f, 1.0f), // 微弱向上
+				RandomRange(0.2f, 1.0f), // 上向きの力を弱く加える
 				sinf(angle) * speed
 			};
 
@@ -772,16 +772,16 @@ void ParticleRender::EmitGroundSlamImpact(const DirectX::XMFLOAT3& position, flo
 
 			float life = scaledDust.dustLife * RandomRange(0.8f, 1.3f);
 
-			// 使用原本的 hitSmokeParticles，小尺寸快速膨脹成大尺寸
+			// 既存の hitSmokeParticles を使い、小さいサイズから急速に大きくする
 			hitSmokeParticles->setSmoke(
 				0,
 				life,
 				spawnPos,
 				velocity,
-				{ 0.0f, 0.2f, 0.0f }, // 煙塵微弱上浮
+				{ 0.0f, 0.2f, 0.0f }, // 煙をわずかに上昇させる
 				scaledDust.dustStartSize * RandomRange(0.8f, 1.2f),
 				scaledDust.dustEndSize * RandomRange(0.8f, 1.2f),
-				scaledDust.dustAlpha, // 初始 Alpha
+				scaledDust.dustAlpha, // 初期 Alpha
 				RandomRange(0.2f, 0.6f),
 				scaledDust.dustColor,
 				true
@@ -824,7 +824,7 @@ void ParticleRender::InitEnergyFlameParams()
 	flameParamEnd.colorMin = { 0.876f, 0.836f, 0.372f };
 	flameParamEnd.colorMax = { 0.888f, 0.875f, 0.442f };
 
-	// 初始
+	// 初期値
 	energyFlameParams = flameParamDefault;
 }
 
@@ -853,11 +853,11 @@ void ParticleRender::UpdateEnergyFlameTransition(float elapsedTime)
 
 	float t = energyFlameTransition.timer / energyFlameTransition.duration;
 	t = std::clamp(t, 0.0f, 1.0f);
-	// 普通平滑
+	// 通常の平滑化
 	float smoothT = t * t * (3.0f - 2.0f * t);
-	// 儲氣：後半快速增強
+	// チャージ: 後半に急速に強める
 	float chargeT = powf(t, 2.5f);
-	// 粒子密度最後先急升
+	// パーティクル密度は最後に急増
 	float densityT = powf(t, 3.0f);
 
 	const auto& a = flameParamStart;
@@ -895,7 +895,7 @@ void ParticleRender::UpdateEnergyFlameTransition(float elapsedTime)
 	// Color
 	energyFlameParams.colorMin = LerpFloat(a.colorMin, b.colorMin, smoothT);
 	energyFlameParams.colorMax = LerpFloat(a.colorMax, b.colorMax, smoothT);
-	// Count（最後一段先急升）
+	// Count（最後の区間で急増）
 	energyFlameParams.emitCount =
 		static_cast<int>(std::round(LerpFloat(static_cast<float>(a.emitCount),
 			static_cast<float>(b.emitCount),
@@ -1124,7 +1124,7 @@ void ParticleRender::UpdateEnergyRelease(float elapsedTime)
 		}
 	}
 
-	// 3. Update 所有 Pulse
+	// 3. すべての Pulse を更新
 	for (auto& pulse : energyRelease.pulses)
 	{
 		pulse.timer += elapsedTime;
@@ -1138,7 +1138,7 @@ void ParticleRender::UpdateEnergyRelease(float elapsedTime)
 			EmitGatherParticles(pulse.position, gatherT);
 			EmitGatherCore(pulse.position, gatherT);
 
-			// Gather 完 → Shoot
+			// Gather 完了後 -> Shoot
 			if (pulse.timer >= energyReleaseParams.gatherDuration)
 			{
 				pulse.shootTarget = energyRelease.latestTarget;
@@ -1172,7 +1172,7 @@ void ParticleRender::UpdateEnergyRelease(float elapsedTime)
 		}
 	}
 
-	// 4. 刪除 Shoot 完成的 Pulse
+	// 4. Shoot が完了した Pulse を削除
 	energyRelease.pulses.erase(
 		std::remove_if(
 			energyRelease.pulses.begin(),
@@ -1184,7 +1184,7 @@ void ParticleRender::UpdateEnergyRelease(float elapsedTime)
 			}),
 		energyRelease.pulses.end());
 
-	// 5. 全部生成完 + 全部 Shoot 完
+	// 5. すべて生成し、すべて Shoot した後
 	if (energyRelease.spawnedCount >= energyReleaseParams.repeatCount &&
 		energyRelease.pulses.empty())
 	{
@@ -1211,7 +1211,7 @@ void ParticleRender::EmitBurstScatter(const DirectX::XMFLOAT3& center)
 			center.z + dir.z * radius
 		};
 
-		// 3. 漂浮方向
+		// 3. 漂う方向
 		DirectX::XMFLOAT3 driftDir = {
 			RandomRange(-1.0f, 1.0f),
 			RandomRange(-0.3f, 0.6f),
@@ -1228,7 +1228,7 @@ void ParticleRender::EmitBurstScatter(const DirectX::XMFLOAT3& center)
 			driftDir.z * driftSpeed
 		};
 
-		// 4. 幾乎冇 force
+		// 4. force はほとんどない
 		DirectX::XMFLOAT3 force = { 0.0f, RandomRange(0.0f, 0.03f), 0.0f };
 
 		// 5. Size
@@ -1449,7 +1449,7 @@ void ParticleRender::EmitEnergyBeamFlow(const DirectX::XMFLOAT3& start, const Di
 		spawn.y += sideA.y * cosf(jitterAngle) * jitterRadius + sideB.y * sinf(jitterAngle) * jitterRadius;
 		spawn.z += sideA.z * cosf(jitterAngle) * jitterRadius + sideB.z * sinf(jitterAngle) * jitterRadius;
 
-		// 真正向 Player 飛
+		// 実際に Player の方へ飛ぶ
 		float speed = RandomRange(energyBeamFlowParams.speedMin, energyBeamFlowParams.speedMax);
 		DirectX::XMFLOAT3 velocity = { dir.x * speed, dir.y * speed, dir.z * speed };
 
@@ -1508,7 +1508,7 @@ void ParticleRender::EmitGroundSpark(const DirectX::XMFLOAT3& position, const Di
 	DirectX::XMVECTOR tangent = DirectX::XMVector3Normalize(DirectX::XMVector3Cross(helper, N));
 	DirectX::XMVECTOR bitangent = DirectX::XMVector3Normalize(DirectX::XMVector3Cross(N, tangent));
 
-	// 主火花
+	// メインの火花
 	for (int i = 0; i < groundSparkParams.sparkCount; ++i)
 	{
 		float x = RandomRange(-groundSparkParams.tangentSpread, groundSparkParams.tangentSpread);
@@ -1544,7 +1544,7 @@ void ParticleRender::EmitGroundSpark(const DirectX::XMFLOAT3& position, const Di
 			true, 0.04f);
 	}
 
-	// 貼地散開火花
+	// 地面近くに広がる火花
 	for (int i = 0; i < groundSparkParams.groundSparkCount; ++i)
 	{
 		float angle = RandomRange(0.0f, DirectX::XM_2PI);
@@ -1628,7 +1628,7 @@ void ParticleRender::StartDeathSmokeBurst(const DirectX::XMFLOAT3& center,float 
 	deathBurst.radius = (std::max)(radius, 0.1f);
 	deathBurst.halfHeight = (std::max)(halfHeight, 0.1f);
 
-	// 第一波爆發
+	// 最初の爆発
 	const auto& p = deathSmokeParams;
 	EmitDeathSmoke(*deathBlackSmokeParticles, p.blackCount, false);
 	EmitDeathSmoke(*deathWhiteSmokeParticles, p.whiteCount, true);
@@ -1727,10 +1727,10 @@ void ParticleRender::EmitDeathDust(int count)
 
 	for (int i = 0; i < count; ++i)
 	{
-		// 飛散方向
+		// 飛び散る方向
 		DirectX::XMFLOAT3 dir = RandomUnitDirection(-0.4f, 1.0f);
 
-		// 出生位置
+		// 発生位置
 		DirectX::XMFLOAT3 spawn = {
 			p.center.x + RandomRange(-0.5f, 0.5f) * p.radius,
 			p.center.y + RandomRange(-0.8f, 0.8f) * p.halfHeight,
@@ -1851,13 +1851,13 @@ void ParticleRender::UpdateDeathSmokeBurst(float elapsedTime)
 	const float dt = (std::max)(elapsedTime, 0.0f);
 	const float duration = p.burstDuration;
 
-	// 只計算仍然屬於噴發期嘅時間
+	// 噴出中の時間だけを計算
 	const float remaining =
 		(std::max)(duration - deathBurst.elapsed, 0.0f);
 
 	const float emitDt = (std::min)(dt, remaining);
 
-	// 每秒生成數量
+	// 1 秒あたりの生成数
 	deathBurst.blackAccumulator += emitDt * p.blackEmitRate;
 	deathBurst.whiteAccumulator += emitDt * p.whiteEmitRate;
 
@@ -1903,7 +1903,7 @@ void ParticleRender::UpdatePhase2DamageParticles(float elapsedTime, bool active,
 			return sources[static_cast<size_t>(rand()) % sources.size()];
 		};
 
-	// Ember / Debris 原本速度
+	// Ember / Debris の元の速度
 	const auto velocity = [](const DirectX::XMFLOAT3& normal, float speed, float up)
 		{
 			const DirectX::XMFLOAT3 tangent = RandomTangentDirection(normal);
@@ -1925,7 +1925,7 @@ void ParticleRender::UpdatePhase2DamageParticles(float elapsedTime, bool active,
 
 		const float size = p.smokeSize * RandomRange(0.8f, 1.2f);
 
-		// 隨機向模型表面四周飄散
+		// モデル表面の周囲へランダムに漂わせる
 		const auto tangent = RandomTangentDirection(s.normal);
 
 		const float outwardSpeed = p.smokeOutwardSpeed * RandomRange(0.7f, 1.3f);
@@ -2040,7 +2040,7 @@ void ParticleRender::UpdateJumpDropWarningParticles(float elapsedTime,bool activ
 			center.z + sinA * radius
 		};
 
-		// 向中心收束 + 切線旋轉
+		// 中心へ収束 + 接線方向に回転
 		DirectX::XMFLOAT3 velocity =
 		{
 			-cosA * p.inwardSpeed
@@ -2157,7 +2157,7 @@ void ParticleRender::Render(const RenderContext& rc, bool renderExecutionGlow)
 
 	// スモークは半透明合成
 	dc->OMSetBlendState(rc.renderState->GetBlendState(BlendState::Transparency), blend_factor, 0xFFFFFFFF);
-	// 沙塵（半透明、沙色）
+	// 砂ぼこり（半透明、砂色）
 	dustParticles->render(rc);  
 	hitSmokeParticles->render(rc);
 	hitDebrisParticles->render(rc);
@@ -2347,7 +2347,7 @@ void ParticleRender::DrawBossDebugGUI()
 	{
 		ImGui::Checkbox("Enable Effect", &groundSlamParams.enable);
 
-		// 地面碎石 (Rock Chunks)
+		// 地面の岩（Rock Chunks）
 		if (ImGui::TreeNode("Rock Debris"))
 		{
 			ImGui::DragInt("Rock Count", &debrisParams.rockCount, 0, 100);
@@ -2370,7 +2370,7 @@ void ParticleRender::DrawBossDebugGUI()
 			ImGui::ColorEdit3("Rock Color", &rockParams.rockColor.x, ImGuiColorEditFlags_Float);
 			ImGui::TreePop();
 		}
-		//  爆發煙塵 (Dust Cloud)
+		// 爆発の煙（Dust Cloud）
 		if (ImGui::TreeNode("Dust Cloud"))
 		{
 			ImGui::DragInt("Dust Count", &groundSlamParams.dustCount, 1, 0, 60);

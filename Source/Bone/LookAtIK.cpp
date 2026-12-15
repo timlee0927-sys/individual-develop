@@ -140,7 +140,7 @@ void IKbone::UpdateLookAtIK(float elapsedTime,LookAtIKBone& lookAtIKBone,DirectX
         LocalDelta = WorldRotation;
     }
 
-    // 加入 Animation Pose
+    // Animation Pose に追加
     DirectX::XMVECTOR LocalRotation = DirectX::XMLoadFloat4(&node->rotation);
     LocalRotation = DirectX::XMQuaternionMultiply(LocalRotation, LocalDelta);
     LocalRotation = DirectX::XMQuaternionNormalize(LocalRotation);

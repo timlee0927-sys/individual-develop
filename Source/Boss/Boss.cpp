@@ -318,7 +318,7 @@ void Boss::UpdateAI(float elapsedTime)
         return;
     }
 
-    // AI 的 acting 狀態必須跟真正 animation 狀態同步。
+    // AI の acting 状態を実際の animation 状態と同期させる必要がある。
     m_bossAI.SetActing(m_bossAnim.IsBusyAttack());
 
     if (!move || Player::Instance().IsDead())
@@ -350,7 +350,7 @@ void Boss::UpdateAI(float elapsedTime)
 
     if (!animationFactor.previewMode)
     {
-        // 攻擊中完全停止移動。
+        // 攻撃中は移動を完全に停止する。
         if (m_bossAnim.IsBusyAttack())
         {
             c_movementComp.Move(elapsedTime, 0.0f, 0.0f, 0.0f);
@@ -370,10 +370,10 @@ void Boss::UpdateAI(float elapsedTime)
             const float angleError = fabsf(context.angleToPlayer);
             const bool turning = angleError > 2.0f && context.distanceToPlayer > 0.001f;
 
-            // 差距細過 2 度就唔再轉
+            // 差が 2 度未満なら回転を止める
             if (turning)
             {
-                // 角度大轉得快少少，接近目標就減速
+                // 角度が大きいときは少し速く回し、目標に近づいたら減速する
                 const float turnSpeed = std::clamp(angleError * 0.65f, 8.0f, 90.0f);
                 c_movementComp.Turn(elapsedTime, Body.angle.y, dx, dz, DirectX::XMConvertToRadians(turnSpeed));
             }
@@ -432,18 +432,18 @@ void Boss::UpdateAI(float elapsedTime)
 
                 if (moveForward)
                 {
-                    // 沿 NavMesh Waypoint 前進
+                    // NavMesh の Waypoint に沿って進む
                     dirX = navDirection.x;
                     dirZ = navDirection.z;
                 }
                 else if (moveDistance > 0.001f)
                 {
-                    // 保留原本向後移動
+                    // 元の後退移動を維持
                     dirX = -dx / moveDistance;
                     dirZ = -dz / moveDistance;
                 }
 
-                // Phase 2 Run 判斷
+                // Phase 2 Run の判定
                 if (phase2.enable && moveForward)
                 {
                     if (context.distanceToPlayer > phase2.ChasingDistance)
@@ -488,7 +488,7 @@ void Boss::UpdateAI(float elapsedTime)
         }
         else
         {
-            // 攻擊先停止，再交給 BossAnimation 播 attack。
+            // 攻撃動作を止めてから、BossAnimation に attack の再生を任せる。
             c_movementComp.Move(elapsedTime, 0.0f, 0.0f, 0.0f);
             if (std::fabs(context.angleToPlayer) > 2.0f)
             {
@@ -537,10 +537,10 @@ void Boss::StartEntrance()
     if (!c_animation.Play("JumpEnd",AnimationLayer::Base,true))
         return;
 
-    // 保存原本地面位置
+    // 元の地面位置を保存
     entranceParms.entranceGroundY = 0.752;
 
-    // Boss 移到高空
+    // Boss を高所へ移動
     Body.position.y = entranceParms.entranceHeight;
 
     c_movementComp.MovementData.isGround = false;
@@ -716,7 +716,7 @@ bool Boss::GetNavChaseDirection(float elapsedTime,const DirectX::XMFLOAT3& playe
             return std::sqrt(dx * dx + dz * dz);
         };
 
-    // 新路線要明顯較短先提早切換
+    // 新しい経路が明らかに短い場合だけ早めに切り替える
     constexpr float shortcutMinDistance = 1.5f;
     constexpr float shortcutRatio = 0.80f;
     constexpr float maxPathAge = 2.0f;
@@ -754,7 +754,7 @@ bool Boss::GetNavChaseDirection(float elapsedTime,const DirectX::XMFLOAT3& playe
 
     const bool hasWaypoint = navi.PointIndex < navi.Waypoints.size();
 
-    // 尚有中途轉彎點時，定期檢查可唔可以改行直路。
+    // 途中の曲がり角が残っている場合は、定期的に直進経路へ切り替えられるか確認する。
     const bool followingDetour = hasWaypoint && navi.PointIndex + 1 < navi.Waypoints.size();
     const bool playerMoved = DistanceXZ(playerPosition,navi.LastPlayerPosition) > navi.playerMoveThreshold;
 
@@ -791,15 +791,15 @@ bool Boss::GetNavChaseDirection(float elapsedTime,const DirectX::XMFLOAT3& playe
 
             const float newLength = GetPathLength(newPath, 1);
 
-            // 新路線明顯比較短
+            // 新しい経路のほうが明らかに短い
             const bool muchShorter = hasWaypoint &&
                 newLength + shortcutMinDistance < oldLength &&
                 newLength < oldLength * shortcutRatio;
 
-            // 舊目標已過時，需要更新
+            // 古い目標が無効になったため更新が必要
             const bool pathExpired = navi.PathAge >= maxPathAge && playerMoved;
 
-            // 冇繞柱時，正常追蹤玩家最新位置
+            // 柱を回り込んでいない場合は、通常どおりプレイヤーの最新位置を追跡する
             const bool normalUpdate = !followingDetour && playerMoved;
             const bool acceptNewPath = !hasWaypoint || (followingDetour && preferDirect) ||
                 muchShorter || normalUpdate || pathExpired;
@@ -869,7 +869,7 @@ void Boss::UpdateNavigationProgress(float elapsedTime)
     const float dz = target.z - Body.position.z;
     const float distance = std::sqrt(dx * dx + dz * dz);
 
-    // 第一次記錄目前距離
+    // 最初に現在の距離を記録
     if (navi.Progress.LastProgressDistance <= 0.0f)
     {
         navi.Progress.LastProgressDistance = distance;
@@ -877,7 +877,7 @@ void Boss::UpdateNavigationProgress(float elapsedTime)
         return;
     }
 
-    // Boss 正在大幅轉身時，暫時唔當成卡住
+    // Boss が大きく旋回している間は、スタックしたとは判定しない
     const float desiredYaw = std::atan2(dx, dz);
     const float yawError = std::atan2(
         std::sin(desiredYaw - Body.angle.y),
@@ -1266,16 +1266,16 @@ void Boss::DrawDebugGUI()
                         }
                     };
 
-                // 黃色：Boss 目前正在跟隨嘅路徑
+                // 黄色: Boss が現在追従している経路
                 DrawPath(navi.Waypoints,navi.PointIndex,IM_COL32(255, 220, 0, 255));
 
-                // 紅色：玩家目前位置
+                // 赤色: プレイヤーの現在位置
                 ImVec2 playerScreen;
                 if (ToScreen(playerPos, playerScreen))
                 {
                     draw->AddCircleFilled(playerScreen, 7.0f,IM_COL32(255, 80, 80, 255));
                 }
-                // 紫色：NavMesh 投影後嘅目標
+                // 紫色: NavMesh に投影した目標
                 ImVec2 goalScreen;
                 if (projectedOK && ToScreen(projected, goalScreen))
                 {

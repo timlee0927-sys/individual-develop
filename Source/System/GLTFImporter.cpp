@@ -11,7 +11,7 @@
 
 namespace
 {
-	// GLB 內 embedded PNG/JPG memory
+	// GLB 内の embedded PNG/JPG を memory に読み込む
 	// → DDS file
 	HRESULT SaveEmbeddedTextureAsDDS(
 		const void* data,
@@ -37,9 +37,9 @@ namespace
 		DirectX::TEX_COMPRESS_FLAGS flags = DirectX::TEX_COMPRESS_PARALLEL;
 		if (format == DXGI_FORMAT_BC7_UNORM)
 		{
-			//Default  中間
-			flags |= DirectX::TEX_COMPRESS_BC7_QUICK; // 快
-			//flags |= DirectX::TEX_COMPRESS_BC7_USE_3SUBSETS; //慢但高質
+			// Default: 中央
+			flags |= DirectX::TEX_COMPRESS_BC7_QUICK; // 高速
+			// flags |= DirectX::TEX_COMPRESS_BC7_USE_3SUBSETS; // 低速だが高品質
 		}
 
 		DirectX::ScratchImage compressedImage;
@@ -61,7 +61,7 @@ namespace
 			return hr;
 		}
 
-		// DDS 寫入 disk
+		// DDS を disk に書き込む
 		hr = DirectX::SaveToDDSFile(
 			compressedImage.GetImages(),
 			compressedImage.GetImageCount(),
@@ -555,7 +555,7 @@ void GLTFImporter::LoadMaterials(
 				std::filesystem::path outputFilePath = dirpath / textureFilePath;
 
 				// ========================================================
-				// DDS 已經存在
+				// DDS はすでに存在する
 				// ========================================================
 
 				if (!std::filesystem::exists(outputFilePath))
@@ -563,7 +563,7 @@ void GLTFImporter::LoadMaterials(
 					HRESULT hr = E_FAIL;
 
 					// Normal → BC5
-					// 其他 → BC7
+					// その他 -> BC7
 					bool normalMap = strcmp(textureType, "Normal") == 0;
 					// ====================================================
 					// GLB embedded texture

@@ -45,9 +45,9 @@ void IKComponent::RegisterLookAtProfile(const std::shared_ptr<Model>& model, con
 
         LookAtIKBone boneData;
         boneData.node = &node;
-        boneData.weight = def.second; // 設定這顆骨骼分擔的比例 (例如 0.15f)
+        boneData.weight = def.second; // この bone が担当する割合を設定（例: 0.15f）
 
-        // 計算骨骼 Local Forward
+        // bone の Local Forward を計算
         DirectX::XMMATRIX worldTransform = DirectX::XMLoadFloat4x4(&node.worldTransform);
         DirectX::XMMATRIX invWorld = DirectX::XMMatrixInverse(nullptr, worldTransform);
         DirectX::XMVECTOR forward = DirectX::XMVector3Normalize(
@@ -99,13 +99,13 @@ void IKComponent::UpdateLookAtIK(float elapsedTime, const DirectX::XMFLOAT4X4& b
             profileData.recoverSpeed
         );
 
-        // 檢查這個 Profile 是否有任何骨骼正在 Recover 中
+        // Recover 中の bone が Profile 内にあるか確認
         bool isRecovering = false;
         for (const auto& bone : profileData.chain) {
             if (bone.recovering) { isRecovering = true; break; }
         }
 
-        // 只有「當前正在使用的 Profile」或者「正在 Recover 歸位中」的 Profile 才需要計算 IK
+        // 現在使用中、または Recover 中の Profile だけ IK を計算する
         if (isCurrent || isRecovering)
         {
             for (LookAtIKBone& boneData : profileData.chain)
@@ -115,7 +115,7 @@ void IKComponent::UpdateLookAtIK(float elapsedTime, const DirectX::XMFLOAT4X4& b
                     boneData.target = targetPos;
                 }
                 bool canTrack = isCurrent && m_track && !boneData.recovering;
-                // 傳入 track 狀態：如果是當前 Profile 傳 true，如果是 Recover 中傳 false
+                // track 状態を渡す。現在の Profile なら true、Recover 中なら false
                 ikSolver.UpdateLookAtIK(elapsedTime, boneData, bodyTransform, targetPos, model, canTrack, vertical);
             }
         }
@@ -145,7 +145,7 @@ void IKComponent::DrawDebugGUI()
     {
         for (auto& [profileName, profileData] : m_lookAtProfiles)
         {
-            // 標記目前正在使用的 Profile
+            // 現在使用中の Profile として記録
             bool isActive = (profileName == m_currentProfile);
             std::string treeLabel = profileName + "###Profile_" + profileName;
 
@@ -156,7 +156,7 @@ void IKComponent::DrawDebugGUI()
                     ImGui::SameLine();
                     ImGui::TextColored(ImVec4(0.2f, 0.8f, 0.2f, 1.0f), "[ACTIVE]");
                 }
-                // 按鈕：切換至此 Profile
+                // この Profile に切り替えるボタン
                 if (ImGui::Button("Activate This Profile"))
                 {
                     SetLookAtProfile(profileName);

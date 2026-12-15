@@ -132,7 +132,7 @@ void ShadowmapRenderer::RenderShadowmap(Light* mainDirectionalLight)
 	ID3D11ShaderResourceView* nullSRV[ShadowmapCount] = {};
 	dc->PSSetShaderResources(6, ShadowmapCount, nullSRV);
 
-	//model scale 愈小, 值要愈小
+	// model scale が小さいほど、値も小さくする
 	float splitAreaTable[] =
 	{
 		Camera::Instance().GetNearZ(),
@@ -429,7 +429,7 @@ void ShadowmapRenderer::RenderShadowmap(Light* mainDirectionalLight)
 void ShadowmapRenderer::DrawDebugGUI() 
 {
 	const char* Mode[] = { "PCF", "PCSS", "PCSS & Contact" };
-	if (ImGui::BeginCombo("Mode", Mode[shadowMode])) // Label 顯示目前選中項目
+	if (ImGui::BeginCombo("Mode", Mode[shadowMode])) // 現在選択中の項目を Label に表示
 	{
 		for (int n = 0; n < IM_ARRAYSIZE(Mode); n++)
 		{
@@ -439,7 +439,7 @@ void ShadowmapRenderer::DrawDebugGUI()
 				shadowMode = n;
 			}
 			if (is_selected)
-				ImGui::SetItemDefaultFocus(); // 滑鼠或鍵盤焦點
+				ImGui::SetItemDefaultFocus(); // マウスまたはキーボードのフォーカス
 		}
 		ImGui::EndCombo();
 	}

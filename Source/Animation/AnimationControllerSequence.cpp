@@ -276,12 +276,12 @@ void CharacterAnimationController::AdvanceConditionalSequence(float elapsedTime)
         {
             if (segment.loop)
             {
-                // 時間繼續累積，唔限制喺 duration
+                // duration で制限せず、時間を加算し続ける
                 sequenceData.segmentLocalTime += remaining;
             }
             else
             {
-                // 播完停喺最後
+                // 再生終了後は最後の位置で停止
                 sequenceData.segmentLocalTime = (std::min)(duration, sequenceData.segmentLocalTime + remaining);
             }
             UpdateConditionalCursor();

@@ -82,11 +82,11 @@ namespace BossPhaseTurning
         second.Get(AttackID::Boss_JumpAttack).maxDistance = 5.0f;
         second.Get(AttackID::Boss_RightHandAttack).maxDistance = 3.0f;
 
-        // 震地追加擴散攻擊
+        // 地面叩き攻撃に追加する拡散攻撃
         auto& foot = second.Get(AttackID::Boss_LeftFootShock);
         foot.echoes.push_back({
-            1.0f,   // 延遲 0.45 秒
-            1.5f,    // 範圍倍率
+            1.0f,   // 0.45 秒遅延
+            1.5f,    // 範囲の倍率
             1.5f,
             false
             });

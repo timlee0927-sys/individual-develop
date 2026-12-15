@@ -11,6 +11,13 @@ void Character::UpdateTransform()
     DirectX::XMMATRIX T = DirectX::XMMatrixTranslation(Body.position.x, Body.position.y, Body.position.z);
     DirectX::XMMATRIX W = S * R * T;
     DirectX::XMStoreFloat4x4(&Body.transform, W);
+
+    Monster.scale = { Monster.scaleFactor, Monster.scaleFactor, Monster.scaleFactor };
+    DirectX::XMMATRIX S1 = DirectX::XMMatrixScaling(Monster.scale.x, Monster.scale.y, Monster.scale.z);
+    DirectX::XMMATRIX R1 = DirectX::XMMatrixRotationRollPitchYaw(Monster.angle.x, Monster.angle.y, Monster.angle.z);
+    DirectX::XMMATRIX T1 = DirectX::XMMatrixTranslation(Monster.position.x, Monster.position.y, Monster.position.z);
+    DirectX::XMMATRIX W1 = S1 * R1 * T1;
+    DirectX::XMStoreFloat4x4(&Monster.transform, W1);
 }
 
 void Character::SetEquipment(Transform& equipment, const char* nodeName)
@@ -65,7 +72,7 @@ const DirectX::XMFLOAT3 Character::GetBodynodeForward(const std::string& nodeNam
                 XMLoadFloat4x4(&node.globalTransform) *
                 XMLoadFloat4x4(&Body.transform);
 
-            // Node local +Z 方向
+            // Node の local +Z 方向
             DirectX::XMVECTOR localForward = DirectX::XMVectorSet(0, 0, 1, 0);
             DirectX::XMVECTOR worldForward = DirectX::XMVector3TransformNormal(localForward, M);
             worldForward = DirectX::XMVector3Normalize(worldForward);
@@ -99,7 +106,7 @@ void Character::AddRootMotion(const DirectX::XMFLOAT3& localMotion,float MotionS
 void Character::DrawDebugGUI(std::string label)
 {
     const char* shaderID[] = { "PBR","Lambert" };
-    if (ImGui::BeginCombo(("ShaderMode" + label).c_str(), shaderID[m_pbr_data_override.usePBR])) // Label 顯示目前選中項目
+    if (ImGui::BeginCombo(("ShaderMode" + label).c_str(), shaderID[m_pbr_data_override.usePBR])) // 現在選択中の項目を Label に表示
     {
         for (int n = 0; n < IM_ARRAYSIZE(shaderID); n++)
         {
@@ -109,7 +116,7 @@ void Character::DrawDebugGUI(std::string label)
                 m_pbr_data_override.usePBR = n;
             }
             if (is_selected)
-                ImGui::SetItemDefaultFocus(); // 滑鼠或鍵盤焦點
+                ImGui::SetItemDefaultFocus(); // マウスまたはキーボードのフォーカス
         }
         ImGui::EndCombo();
     }

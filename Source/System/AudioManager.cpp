@@ -191,13 +191,13 @@ void AudioManager::PlayFunnelShot(bool lastShot)
 
     if (lastShot)
     {
-        // 最後一發：低音、長音
+        // 最後の 1 発: 低い音、長い音
         sound->SetSoundPlaybackRate(0.8f);
         sound->SetVolume(1.0f);
     }
     else
     {
-        // 普通連射：正常速度
+        // 通常の連射: 通常の速度
         sound->SetSoundPlaybackRate(1.0f);
         sound->SetVolume(0.7f);
     }

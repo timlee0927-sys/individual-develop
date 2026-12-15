@@ -20,7 +20,7 @@ enum class AnimationLayer
 struct AnimationEvent
 {
     std::string name;          
-    float normalizedTime = 0;  // 0 = 第一個 frame, 1 = 最後一個 frame
+    float normalizedTime = 0;  // 0 = 最初の frame、1 = 最後の frame
 };
 
 struct ActionLock
@@ -37,9 +37,9 @@ struct AdditiveAction
 {
     std::string actionName;
 
-    float blendInPercent = 0.15f;   // 淡入時間比例 (衝擊瞬間)
-    float blendOutPercent = 0.60f;  // 淡出時間比例 (平滑回歸)
-    float posScale = 0.4f;          // 位移影響比例 (防止骨頭甩出去)
+    float blendInPercent = 0.15f;   // 衝撃時のフェードイン時間の割合
+    float blendOutPercent = 0.60f;  // 滑らかに戻るためのフェードアウト時間の割合
+    float posScale = 0.4f;          // 骨が大きく振られないようにする変位の影響割合
 };
 
 struct AnimationAction
@@ -54,11 +54,11 @@ struct AnimationAction
     float rootMotionScale = 0.5f;
     bool footIK = false;
     float speed = 1.0f;
-    float blendInSeconds = 0.1f; //影響上一個動作的融合時間，0.0f = 立即切換
+    float blendInSeconds = 0.1f; // 前の動作とのブレンド時間。0.0f = 即時切り替え
    
     std::string nextAction;
-    float AnimationInTime = 0.0f; //動畫播放時間
-    float AnimationOutTime = 1.0f; //動畫播放時間
+    float AnimationInTime = 0.0f; // アニメーションの再生時間
+    float AnimationOutTime = 1.0f; // アニメーションの再生時間
     std::vector<AnimationEvent> events;
     ActionLock actionLock;
 
@@ -135,7 +135,7 @@ public:
         bool forceRestart = false);
     void Stop(AnimationLayer layer);
     void Update(float elapsedTime, const DirectX::XMFLOAT4X4& characterWorld);
-    //取得動畫播放進度（0~1）,判斷事件觸發、blend、跳下一個 action。
+    // アニメーションの再生進行度（0～1）を取得し、イベント発生、blend、次の action への遷移を判定する。
     float NormalizedTime(AnimationLayer layer = AnimationLayer::Base) const;
     void SetNormalizedTime(AnimationLayer layerId, float normalizedTime);
     const std::vector<AnimationEvent>& EventsThisFrame() const { return m_eventsThisFrame; }
@@ -186,12 +186,12 @@ public:
 
     //Additive
     void PlayAdditive(const std::string& actionName, float force);
-    void SetAdditiveMask(const std::vector<const char*>& nodeNames, float weight = 1.0f); //本身骨頭郁幾多
+    void SetAdditiveMask(const std::vector<const char*>& nodeNames, float weight = 1.0f); // この bone 自体がどれだけ動くか
 
     //Root motion
     bool SetRootMotionSourceNode(const char* nodeName);
     bool SetRootMotionRootNode(const char* nodeName);
-    RootMotion ConsumeRootMotion(AnimationLayer layer = AnimationLayer::Base);  // 取出並清空本幀累積的 local-space 位移
+    RootMotion ConsumeRootMotion(AnimationLayer layer = AnimationLayer::Base);  // このフレームに蓄積した local-space の移動量を取得してクリアする
 
     //Editor Preview
     void UpdatePreview(float elapsedTime, const DirectX::XMFLOAT4X4& characterWorld);
@@ -282,8 +282,8 @@ private:
     bool m_deferPreviewNextAction = false;
 
     RootMotion m_rootMotion;
-    int m_rootMotionSourceNode = -1; // 例如 pelvis：只負責量度位移
-    int m_rootMotionRootNode = -1;   // 例如 Root：只負責抵消位移
+    int m_rootMotionSourceNode = -1; // 例: pelvis は移動量の計測だけを担当
+    int m_rootMotionRootNode = -1;   // 例: Root は移動量の相殺だけを担当
 
     float m_additiveWeight = 0.0f;
 
@@ -302,7 +302,7 @@ private:
         return m_additive;
     }
 
-    //推進動畫時間 + 事件 + loop + nextAction
+    // アニメーション時間 + event + loop + nextAction を進める
     void Advance(LayerState& layer, AnimationLayer layerId, float elapsedTime,
         bool allowNextAction = true);
     void Sample(const LayerState& layer, std::vector<Model::NodePose>& out) const;

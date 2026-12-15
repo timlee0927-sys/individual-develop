@@ -40,9 +40,9 @@ bool CharacterAnimationController::Initialize(Model* model)
 
 void CharacterAnimationController::AddAction(AnimationAction action)
 {
-    // 
     std::sort(action.events.begin(), action.events.end(),
-        [](const AnimationEvent& a, const AnimationEvent& b) { return a.normalizedTime < b.normalizedTime; });
+        [](const AnimationEvent& a, const AnimationEvent& b) 
+        { return a.normalizedTime < b.normalizedTime; });
     m_actions[action.name] = std::move(action);
 }
 
@@ -327,7 +327,7 @@ void CharacterAnimationController::Advance(LayerState& layer, AnimationLayer lay
         }
         else
         {
-            // 非 Loop → 停在最後
+            // 非 Loop の場合は最後のフレームで停止
             layer.seconds = endTime;
             layer.finished = true;
         }
@@ -602,13 +602,13 @@ bool CharacterAnimationController::SampleNodeGlobalPosition(int clipIndex,float 
         return false;
     }
 
-    // bind pose 為基礎，沒有 keyframe 的 bone 保持 bind pose。
+    // bind pose を基準にし、keyframe がない bone は bind pose を維持する。
     std::vector<Model::NodePose> poses = m_bindPose;
     m_model->ComputeAnimation(clipIndex, seconds, poses);
 
     const auto& nodes = m_model->GetNodes();
 
-    // 由目標 bone 一直向上找 parent。
+    // 対象の bone から parent を順にたどる。
     std::vector<int> hierarchy;
 
     for (int index = nodeIndex; index >= 0;)
@@ -648,7 +648,7 @@ void CharacterAnimationController::ExtractRootMotion(const LayerState& previousL
     if (m_rootMotionSourceNode < 0 || m_rootMotionRootNode < 0)
         return;
 
-    // 取得目前 / 前一個 Action 的設定
+    // 現在 / 前の Action の設定を取得
     const AnimationAction* previousAction = Definition(previousLayer.action);
     const AnimationAction* currentAction = Definition(currentLayer.action);
 
@@ -658,8 +658,8 @@ void CharacterAnimationController::ExtractRootMotion(const LayerState& previousL
         return;
     }
 
-    // 新動作第一幀：
-    // 不拿不同 clip 的座標直接相減。
+    // 新しい動作の最初のフレーム:
+    // 異なる clip の座標をそのまま差し引かない。
     if (previousLayer.clipIndex != currentLayer.clipIndex ||
         previousLayer.action != currentLayer.action)
     {

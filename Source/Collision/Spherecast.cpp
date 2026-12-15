@@ -187,7 +187,7 @@ bool Spherecast::SphereCast(
         (sweepMax.z - sweepMin.z) * 0.5f;
 
     //-----------------------------------
-    // 最近碰撞
+    // 最も近い衝突
     //-----------------------------------
 
     float nearestDistance = distance;
@@ -196,7 +196,7 @@ bool Spherecast::SphereCast(
     DirectX::XMFLOAT3 nearestNormal = {};
 
     //-----------------------------------
-    // 掃描三角形
+    // 三角形を走査
     //-----------------------------------
 
     for (const auto& mesh : m_collisionMeshes)
@@ -239,7 +239,7 @@ bool Spherecast::SphereCast(
                 }
 
                 //-----------------------------------
-                // 過濾無效碰撞
+                // 無効な衝突を除外
                 //-----------------------------------
 
                 if (result.distance < 0.001f)
@@ -249,14 +249,14 @@ bool Spherecast::SphereCast(
                     continue;
 
                 //-----------------------------------
-                // 忽略地面
+                // 地面を無視
                 //-----------------------------------
 
                 /*if (fabsf(triangle.normal.y) > 0.99f)
                     continue;*/
 
                 //-----------------------------------
-                // 更新最近碰撞
+                // 最も近い衝突を更新
                 //-----------------------------------
 
                 nearestDistance =
@@ -283,7 +283,7 @@ bool Spherecast::SphereCast(
     }
 
     //-----------------------------------
-    // 輸出結果
+    // 結果を出力
     //-----------------------------------
 
     if (hit)
@@ -371,7 +371,7 @@ bool Spherecast::RayCast(
 
                 N = DirectX::XMVector3Normalize(N);
 
-                // normal 面向 ray 反方向，避免三角形正反面令 normal 倒轉
+                // normal を ray と反対向きにする。三角形の表裏によって normal が反転するのを防ぐ。
                 if (DirectX::XMVectorGetX(DirectX::XMVector3Dot(N, Direction)) > 0.0f)
                     N = DirectX::XMVectorNegate(N);
 
@@ -389,7 +389,7 @@ bool Spherecast::RayCast(
     return hit;
 }
 
-// 三角形上距離 P 最近的點
+// 三角形上で P に最も近い点
 DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
     DirectX::XMVECTOR A, DirectX::XMVECTOR B, DirectX::XMVECTOR C)
 {
@@ -401,7 +401,7 @@ DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
     float d1 = DirectX::XMVectorGetX(DirectX::XMVector3Dot(AB, AP));
     float d2 = DirectX::XMVectorGetX(DirectX::XMVector3Dot(AC, AP));
 
-    // P 在 A 角外
+    // P は頂点 A の外側
     if (d1 <= 0.0f && d2 <= 0.0f)
         return A;
 
@@ -413,7 +413,7 @@ DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
     if (d3 >= 0.0f && d4 <= d3)
         return B;
 
-    // AB 邊上
+    // AB の辺上
     float vc = d1 * d4 - d3 * d2;
 
     if (vc <= 0.0f && d1 >= 0.0f && d3 <= 0.0f)
@@ -431,7 +431,7 @@ DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
     if (d6 >= 0.0f && d5 <= d6)
         return C;
 
-    // AC 邊上
+    // AC の辺上
     float vb = d5 * d2 - d1 * d6;
 
     if (vb <= 0.0f && d2 >= 0.0f && d6 <= 0.0f)
@@ -441,7 +441,7 @@ DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
         return DirectX::XMVectorAdd(A,DirectX::XMVectorScale(AC, w));
     }
 
-    // BC 邊上
+    // BC の辺上
     float va = d3 * d6 - d5 * d4;
 
     if (va <= 0.0f && (d4 - d3) >= 0.0f && (d5 - d6) >= 0.0f)
@@ -452,7 +452,7 @@ DirectX::XMVECTOR Spherecast::ClosestPointOnTriangle(DirectX::XMVECTOR P,
                 DirectX::XMVectorSubtract(C, B),w));
     }
 
-    // P 在三角形內部
+    // P は三角形の内側
     float denom = 1.0f / (va + vb + vc);
     float v = vb * denom;
     float w = vc * denom;

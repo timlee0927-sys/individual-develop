@@ -249,7 +249,7 @@ void Boss::SetUpTrail()
         static_cast<int>(AttackID::Boss_LeftHandAttack3),
     });
 
-    // 右手 Attack2 專用 Trail
+    // 右手 Attack2 専用 Trail
     trailManager.AddTrail(Body.model.get(), "Boss-RightHand", "index", "index_03_r", texture,{ 0, 0, 0 }, { -1.3f, 0.4, -0.0f }, color, color,
     {
         static_cast<int>(AttackID::Boss_RightHandAttack2)
@@ -289,7 +289,7 @@ void Boss::UpdateAnimation(float elapsedTime)
     if (animationFactor.previewMode != lastPreviewMode)
     {
         c_animation.SetPlaybackRate(1.0f);
-        lastPreviewMode = animationFactor.previewMode; // 更新狀態紀錄
+        lastPreviewMode = animationFactor.previewMode; // 状態の記録を更新
     }
     const RootMotion rootMotion = c_animation.ConsumeRootMotion();
     AddRootMotion(rootMotion.translation, rootMotion.rootMotionScale);
@@ -358,7 +358,7 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
         return;
     }
 
-    // 動畫／hitstop 停住時，轉身亦停住。
+    // アニメーション／hitstop 中は旋回も停止する。
     if (currentTime <= attackTurn.LastTime)
         return;
     attackTurn.LastTime = currentTime;
@@ -377,8 +377,8 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
     if (distanceSq < 0.000001f)
         return;
 
-    // Body 右方對準玩家：所需 Body yaw = 玩家方向 yaw - 90 度。
-    // 將玩家方向旋轉 -AimOffset，得到應該交畀 Turn 嘅 Body 正面方向。
+    // Body の右側をプレイヤーに向ける: 必要な Body yaw = プレイヤー方向の yaw - 90 度。
+    // プレイヤー方向を -AimOffset だけ回転し、Turn に渡す Body の正面方向を求める。
     const float aimOffset = DirectX::XMConvertToRadians(
         std::remainder(params.AimOffsetDegrees, 360.0f));
     const float cosOffset = std::cos(aimOffset);
@@ -386,7 +386,7 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
     const float turnDirX = dx * cosOffset - dz * sinOffset;
     const float turnDirZ = dx * sinOffset + dz * cosOffset;
 
-    // 負 deltaYaw = Body 向左轉；正 deltaYaw = Body 向右轉。
+    // 負の deltaYaw = Body が左旋回、正の deltaYaw = Body が右旋回。
     const float targetYaw = std::atan2(turnDirX, turnDirZ);
     const float deltaYaw = std::remainder(targetYaw - Body.angle.y, DirectX::XM_2PI);
     if (std::fabs(deltaYaw) <= 0.0001f)
@@ -395,7 +395,7 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
     const bool turnLeft = deltaYaw < 0.0f;
     const float configuredAngle = turnLeft ? params.LeftMaxAngle : params.RightMaxAngle;
 
-    // 目標喺禁止方向就保持朝向；唔會繞另一邊追玩家。
+    // 目標が旋回禁止方向にある場合はその向きを維持し、反対側を回って追わない。
     if (configuredAngle <= 0.0f)
         return;
 
@@ -426,7 +426,7 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
     const DirectX::XMVECTOR footBefore = DirectX::XMVector3TransformCoord(
         foot, DirectX::XMLoadFloat4x4(&Body.transform));
 
-    // 沿用原本 MovementComponent::Turn，只限制今次剩餘修正角度。
+    // 元の MovementComponent::Turn を使い、今回の残りの補正角度だけを制限する。
     const float turnSpeed = (std::min)(DirectX::XMConvertToRadians(params.Speed),
         remainingAngle / elapsedTime);
     const float oldYaw = Body.angle.y;
@@ -441,7 +441,7 @@ void Boss::UpdateFootAttackTurn(float elapsedTime)
     const DirectX::XMVECTOR footAfter = DirectX::XMVector3TransformCoord(
         foot, DirectX::XMLoadFloat4x4(&Body.transform));
 
-    // 補償轉身造成嘅腳部水平位移，保留原動畫嘅抬腳動作。
+    // 旋回による足の水平移動を補正し、元のアニメーションの足上げを維持する。
     DirectX::XMFLOAT3 correction;
     DirectX::XMStoreFloat3(&correction, DirectX::XMVectorSubtract(footBefore, footAfter));
     correction.y = 0.0f;

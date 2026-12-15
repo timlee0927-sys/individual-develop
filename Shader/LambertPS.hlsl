@@ -41,12 +41,6 @@ float4 main(VS_OUT pin) : SV_TARGET
 			shadowTexcoord.x >= 0 && shadowTexcoord.x <= 1 &&
 			shadowTexcoord.y >= 0 && shadowTexcoord.y <= 1)
             {
-			// シャドウマップから深度値取得
-   //             float depth = shadowMap[k].Sample(shadowMapSamplerState, shadowTexcoord.xy).r;
-			//// 深度値を比較して影かどうかを判定する
-   //             if (shadowTexcoord.z - depth > shadowBias[k])
-   //                 shadow = shadowColor;
-                
                 shadow = float3(1, 1, 1);;
                 break;
             }

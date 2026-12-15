@@ -9,7 +9,7 @@
 
 struct HairBoneGroup
 {
-    std::string              name;      // 顯示用嘅名（同 debug UI 用）
+    std::string              name;      // 表示名（debug UI でも使用）
     std::vector<PhysicsBone> bones;
     bool                     visible = false;
     bool                     enabled = true;
@@ -19,7 +19,7 @@ struct HairBoneGroup
 class PlayerPhysicsBoneComponent
 {
 public:
-    std::vector<HairBoneGroup> hairGroups;          // 取代 12 條 vector + 12 個 bool
+    std::vector<HairBoneGroup> hairGroups;          // 12 個の vector と 12 個の bool を置き換える
     std::vector<CollisionBone> CollisionBones;
     float windToHairScale = 0.3f;
 

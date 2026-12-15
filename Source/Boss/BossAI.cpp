@@ -77,7 +77,7 @@ void BossAI::Configure()
 
     candidates.clear();
 
-    //踢腿
+    // 蹴り
     candidates.push_back({
         .intent = BossIntent::LegAttack,
          .attackID = AttackID::Boss_LeftLegAttack,
@@ -89,9 +89,9 @@ void BossAI::Configure()
 
          .angleRanges =
     {
-        { -53.0f,  165.0f },   // 前
-        { -180.0f, -165.0f }, // 後左
-        { 150.0f, 180.0f },   // 後右
+        { -53.0f,  165.0f },   // 前方
+        { -180.0f, -165.0f }, // 左後方
+        { 150.0f, 180.0f },   // 右後方
     },
 
         .lastUsedTime = -99999.0f,
@@ -101,7 +101,7 @@ void BossAI::Configure()
         .distanceBoneName = "ball_l",
         });
 
-    //震地
+    // 地面を叩く
     candidates.push_back({
         .intent = BossIntent::LeftFootShock,
          .attackID = AttackID::Boss_LeftFootShock,
@@ -140,7 +140,7 @@ void BossAI::Configure()
         .repositionCost = 1.5f,
         });
 
-    // 近距離右手重擊
+    // 近距離での右手の強打
     candidates.push_back({
         .intent = BossIntent::RightHandAttack,
          .attackID = AttackID::Boss_RightHandAttack,
@@ -174,7 +174,7 @@ void BossAI::Configure()
 
         });
 
-    //左手左邊攻擊(大幅向前)
+    // 左手で左側を攻撃（大きく前進）
     candidates.push_back({
        .intent = BossIntent::LeftHandAttack1,
         .attackID = AttackID::Boss_LeftHandAttack1,
@@ -193,7 +193,7 @@ void BossAI::Configure()
        .repositionCost = 1.5f,
         });
 
-    //左手左邊攻擊(向地下)
+    // 左手で左側を攻撃（地面を攻撃）
     candidates.push_back({
        .intent = BossIntent::LeftHandAttack2,
         .attackID = AttackID::Boss_LeftHandAttack2,
@@ -213,7 +213,7 @@ void BossAI::Configure()
         .maxConsecutiveUses = 2,
         });
 
-    //左手右邊攻擊(向前)
+    // 左手で右側を攻撃（前方）
     candidates.push_back({
        .intent = BossIntent::LeftHandAttack3,
         .attackID = AttackID::Boss_LeftHandAttack3,
@@ -359,7 +359,7 @@ bool BossAI::CanStartAttackNow(const BossAIActionCandidate& c, const BossAIConte
 
 bool BossAI::IsRepeatBlocked(const BossAIActionCandidate& candidate) const
 {
-    // 0 = 不限制
+    // 0 = 制限なし
     if (candidate.maxConsecutiveUses <= 0)
         return false;
 
@@ -382,15 +382,15 @@ void BossAI::RecordAttack(BossIntent intent)
 
 DirectX::XMFLOAT3 BossAI::GetReferencePosition(const BossAIActionCandidate& candidate,const BossAIContext& context) const
 {
-    // 沒指定 Bone
+    // Bone の指定なし
     if (candidate.distanceBoneName.empty())
         return context.bossPosition;
 
-    // 有指定 Bone
+    // Bone の指定あり
     if (!context.getBonePosition)
         return context.bossPosition;
 
-    // 使用指定 Bone
+    // 指定した Bone を使用
     return context.getBonePosition(candidate.distanceBoneName);
 }
 
@@ -405,11 +405,11 @@ float BossAI::GetDistanceToPlayer(const BossAIActionCandidate& candidate,const B
 
 float BossAI::GetAngleToPlayer(const BossAIActionCandidate& candidate,const BossAIContext& context) const
 {
-    // 沒指定 Bone，就使用原本 Body angle
+    // Bone の指定がなければ、元の Body angle を使う
     if (candidate.distanceBoneName.empty())
         return context.angleToPlayer;
 
-    // 沒有 Bone Forward callback
+    // Bone Forward callback がない
     if (!context.getBoneForward)
         return context.angleToPlayer;
 
@@ -489,10 +489,10 @@ float BossAI::GetAngleGap(float angle, const BossAIActionCandidate& candidate) c
 
 BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
 {
-    // 攻擊中，維持目前攻擊
+    // 攻撃中は現在の攻撃を続ける
     if (m_IsAttacking) return m_CurrentIntent;
 
-    // 攻擊後間隔
+    // 攻撃後の待ち時間
     if (m_attackIntervalTimer > 0.0f)
     {
         m_attackIntervalTimer = (std::max)(0.0f, m_attackIntervalTimer - elapsedTime);
@@ -507,7 +507,7 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
         return m_CurrentIntent;
     }
 
-    // 超出追擊距離
+    // 追跡距離を超過
     if (context.distanceToPlayer > m_chaseDistance)
     {
         if (tacticalReposition.isRepositioning)
@@ -518,7 +518,7 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
         return m_CurrentIntent;
     }
 
-    // 共用：開始一招起手攻擊
+    // 共通処理: 攻撃の予備動作を開始
     auto startAttack = [&](BossAIActionCandidate& chosen) -> BossIntent
         {
             if (chosen.intent != BossIntent::JumpStart)
@@ -539,7 +539,7 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
             return m_CurrentIntent;
         };
 
-    // 共用：根據 Weight 隨機選擇索引
+    // 共通処理: Weight に基づいて index をランダムに選択
     auto pickWeighted = [](const std::vector<float>& weights) -> size_t
         {
             float total = 0.0f;
@@ -560,7 +560,7 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
             return weights.size() - 1;
         };
 
-    // Step 1：優先完成已選定的 Reposition 目標
+    // Step 1: 選択済みの Reposition 目標を優先して完了する
     const auto distanceGap = [&](const BossAIActionCandidate& candidate, float distance)
     {
         return (std::max)({ 0.0f, candidate.minDistance - distance,
@@ -677,7 +677,7 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
 
                 const float angle = GetAngleToPlayer(*c, context);
 
-                // 只處理距離
+                // 距離だけを処理
                 if (!IsAngleInRange(angle, *c))
                     continue;
 
@@ -696,12 +696,12 @@ BossIntent BossAI::Decide(const BossAIContext& context, float elapsedTime)
             }
         }
 
-        // 冇選中 Tactical，就正常即時攻擊
+        // Tactical が選択されていなければ、通常どおりすぐに攻撃
         const size_t selected = pickWeighted(readyWeights);
         return startAttack(*readyCandidates[selected]);
     }
 
-    // Step 4：冇任何即時攻擊可用->Reposition
+    // Step 4: すぐに使える攻撃がなければ Reposition
     BossAIEvaluation eval = EvaluateCandidates(context);
 
     if (eval.reachable.empty())
@@ -722,7 +722,7 @@ bool BossAI::StartCombo(const BossAIContext& context,const std::function<bool(co
     if (!m_IsAttacking || comboParms.comboChecked || !playAction)
         return false;
 
-    // 今次判斷失敗，就完成原本收招，不再等玩家入範圍。
+    // 今回の判定に失敗したら、元の攻撃後動作を終え、プレイヤーが範囲内に入るのを待たない。
     comboParms.comboChecked = true;
 
     if (comboParms.comboHits >= comboParms.maxComboHits)
@@ -813,7 +813,7 @@ bool BossAI::StartCombo(const BossAIContext& context,const std::function<bool(co
 
     const int nextHitCount = comboParms.comboHits + 1;
 
-    // 只有動畫成功切換，先提交 AI 狀態。
+    // アニメーションの切り替えに成功した場合のみ、AI の状態を確定する。
     if (!playAction(chosen->actionName))
         return false;
 
@@ -827,7 +827,7 @@ bool BossAI::StartCombo(const BossAIContext& context,const std::function<bool(co
     comboParms.comboHits = nextHitCount;
     comboParms.comboChecked = false;
 
-    // 整輪完結後，使用最後一招的攻擊後間隔。
+    // 一連の攻撃が終わった後、最後の攻撃の後の待ち時間を使う。
     m_attackIntervalTimer = GetEffectiveAttackInterval(*chosen, context);
 
     return true;

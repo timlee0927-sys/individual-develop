@@ -75,17 +75,17 @@ bool AreaHitbox::Intersects(const DirectX::XMFLOAT3& hurtStart, const DirectX::X
             return false;
     }
 
-    // Hurtbox Capsule 方向
+    // Hurtbox Capsule の方向
     const float vx = hurtEnd.x - hurtStart.x;
     const float vy = ground ? 0.0f : hurtEnd.y - hurtStart.y;
     const float vz = hurtEnd.z - hurtStart.z;
 
-    // Hitbox 中心至 Capsule 起點
+    // Hitbox の中心から Capsule の始点まで
     const float dx = m_center.x - hurtStart.x;
     const float dy = ground ? 0.0f : m_center.y - hurtStart.y;
     const float dz = m_center.z - hurtStart.z;
 
-    // 求 Capsule 線段上最接近 Hitbox 中心嘅點
+    // Capsule 線分上で Hitbox の中心に最も近い点を求める
     const float lengthSq = vx * vx + vy * vy + vz * vz;
 
     const float t = lengthSq > 0.000001f ?
@@ -98,7 +98,7 @@ bool AreaHitbox::Intersects(const DirectX::XMFLOAT3& hurtStart, const DirectX::X
         hurtStart.z + vz * t
     };
 
-    // 距離計算
+    // 距離を計算
     const float ex = closest.x - m_center.x;
     const float ey = ground ? 0.0f : closest.y - m_center.y;
     const float ez = closest.z - m_center.z;
@@ -109,7 +109,7 @@ bool AreaHitbox::Intersects(const DirectX::XMFLOAT3& hurtStart, const DirectX::X
     if (distanceSq > reach * reach)
         return false;
 
-    // 計算命中位置
+    // 命中位置を計算
     const float distance = std::sqrt(distanceSq);
     const float pull = distance > 0.00001f ? 
         (std::min)(hurtRadius, distance) / distance : 0.0f;

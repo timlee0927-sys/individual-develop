@@ -168,7 +168,7 @@ DirectX::XMVECTOR IKbone::ComputeStablePolePosition(FootIKBone& bone)
 
 	const XMVECTOR hipToKnee = knee - hip;
 
-	// 移除 hip->ankle 軸方向後，剩下的就是 knee 彎曲平面的方向。
+	// hip->ankle 軸の方向成分を取り除くと、残るのは knee が曲がる平面の方向。
 	XMVECTOR bendDirection =
 		hipToKnee - hipToAnkle *
 		XMVectorGetX(XMVector3Dot(hipToKnee, hipToAnkle));
@@ -185,7 +185,7 @@ DirectX::XMVECTOR IKbone::ComputeStablePolePosition(FootIKBone& bone)
 	else if (bone.hasLastPoleDirection)
 		bendDirection = XMLoadFloat3(&bone.lastPoleDirectionWorld);
 	else
-		// 只在第一幀完全直腿、尚未有歷史資料時使用。
+		// 最初のフレームで脚が完全に伸びていて、履歴データがない場合のみ使う。
 		bendDirection = XMVectorSet(0, 0, 1, 0);
 
 	return knee + bendDirection * m_poleDistance;
@@ -318,15 +318,15 @@ void IKbone::SolveFootIK(FootIKBone& left, FootIKBone& right, DirectX::XMFLOAT4X
 			ComputeTwoBoneIK(bone.thighNode, bone.legNode, bone.footNode, bone.ankleTarget,
 				polePositionFloat3, Transform);
 
-			// 更新 world transform
+			// world transform を更新
 			DirectX::XMMATRIX LegWorld = XMLoadFloat4x4(&bone.legNode->worldTransform);
 			DirectX::XMMATRIX FootWorld = XMLoadFloat4x4(&bone.footNode->worldTransform);
 			DirectX::XMMATRIX ToeWorld = XMLoadFloat4x4(&bone.toeNode->worldTransform);
 
-			// 2) 地面 normal
+			// 2) 地面の normal
 			DirectX::XMVECTOR groundUp = DirectX::XMVector3Normalize(XMLoadFloat3(&bone.hitnormal));
 
-			// 3) 用 axis1 去 flip local 軸（左右腳分開）
+			// 3) axis1 を使って local 軸を反転する（左右の脚を分ける）
 			DirectX::XMVECTOR footForward = DirectX::XMVectorScale(
 				FootWorld.r[2], axis1.forwardSign);
 			DirectX::XMVECTOR footUp = DirectX::XMVectorScale(
@@ -338,23 +338,23 @@ void IKbone::SolveFootIK(FootIKBone& left, FootIKBone& right, DirectX::XMFLOAT4X
 			footUp = DirectX::XMVector3Normalize(footUp);
 			footRight = DirectX::XMVector3Normalize(footRight);
 
-			// 4) forward 投影到地面平面
+			// 4) forward を地面平面に投影
 			float dotFU = DirectX::XMVectorGetX(DirectX::XMVector3Dot(footForward, groundUp));
 			DirectX::XMVECTOR forwardProj = DirectX::XMVectorSubtract(footForward,
 				DirectX::XMVectorScale(groundUp, dotFU));
 			forwardProj = DirectX::XMVector3Normalize(forwardProj);
 
-			// 5) 新 right / up
+			// 5) 新しい right / up
 			DirectX::XMVECTOR right = DirectX::XMVector3Normalize(DirectX::XMVector3Cross(forwardProj, groundUp));
 			DirectX::XMVECTOR up = groundUp;
 
-			// 6) 組成新的 Foot world matrix
+			// 6) 新しい Foot world matrix を構成
 			DirectX::XMMATRIX FootTargetWorld = FootWorld;
 			FootTargetWorld.r[0] = DirectX::XMVectorScale(up, axis1.upSign);
 			FootTargetWorld.r[1] = DirectX::XMVectorScale(right, axis1.rightSign);
 			FootTargetWorld.r[2] = DirectX::XMVectorScale(forwardProj, axis1.forwardSign);
 
-			// 7) 轉返 local
+			// 7) local に戻す
 			DirectX::XMMATRIX InverseLegWorld = DirectX::XMMatrixInverse(nullptr, LegWorld);
 			DirectX::XMMATRIX FootLocal = DirectX::XMMatrixMultiply(FootTargetWorld, InverseLegWorld);
 

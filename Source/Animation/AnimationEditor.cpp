@@ -195,7 +195,7 @@ void AnimationEditor::Draw(CharacterAnimationController& animation,
     if (ImGui::BeginCombo("Next action",
         action->nextAction.empty() ? "<None>" : action->nextAction.c_str()))
     {
-        // 不設定下一個動畫
+        // 次のアニメーションを設定しない
         bool selected = action->nextAction.empty();
         if (ImGui::Selectable("<None>", selected))
         {
@@ -206,7 +206,7 @@ void AnimationEditor::Draw(CharacterAnimationController& animation,
         if (selected)
             ImGui::SetItemDefaultFocus();
 
-        // 所有 Action
+        // すべての Action
         for (const auto& name : names)
         {
             bool isSelected = (action->nextAction == name);
@@ -413,7 +413,7 @@ void AnimationEditor::Draw(CharacterAnimationController& animation,
 
     if (!animation.IsSequenceActive())
     {
-        // ---------------- Timeline (自由拖動) ----------------
+        // ---------------- Timeline（自由にドラッグ） ----------------
         if (!m_isScrubbing)
         {
             m_timelinePreviewT = isPlayingThisAction

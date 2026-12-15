@@ -50,15 +50,15 @@ struct Capsule
     std::string boneName;
     bool followParentBone = false;
     std::string parentBoneName = "";
-    DirectX::XMFLOAT3 localOffset{ 0, 0, 0 }; // bone local space 的位置偏移
-    DirectX::XMFLOAT3 localAxis{ 0, 1, 0 }; // Capsule 中心線兩端，相對 bone 的 local 軸
+    DirectX::XMFLOAT3 localOffset{ 0, 0, 0 }; // bone の local space における位置オフセット
+    DirectX::XMFLOAT3 localAxis{ 0, 1, 0 }; // Capsule 中心線の両端を表す、bone 基準の local 軸
     float halfHeight = 0.0f;
     float radius = 0.5f;
 
     float anchor = 0.0f;
     float heightOffset = 1.0f;
 
-    // 每幀計算出的 world-space capsule
+    // 各フレームで計算した world-space capsule
     DirectX::XMFLOAT3 worldStart{};
     DirectX::XMFLOAT3 worldEnd{};
     DirectX::XMFLOAT3 lastWorldStart{};
@@ -164,8 +164,8 @@ private:
     const AttackData* m_currentAttackData = nullptr;
     bool m_isAttacking = false;
 
-    std::vector<Capsule> m_capsules;       // 所有的膠囊原型
-    std::vector<Capsule> m_activeCapsules; // 當前真正發揮作用的膠囊
+    std::vector<Capsule> m_capsules;       // すべての Capsule プロトタイプ
+    std::vector<Capsule> m_activeCapsules; // 現在有効な Capsule
     struct RuntimeAreaHitbox
     {
         Capsule geometry;

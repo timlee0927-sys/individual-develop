@@ -81,7 +81,7 @@ namespace
 void PlayerAnimation::Configure(CharacterAnimationController& animation)
 {
     m_animation = &animation;
-    //動作 key、glb clip 名、loop、root,footIK,速度、blend 秒數、播完下一個動作,In,Out,event
+    // 動作 key、glb clip 名、loop、root、footIK、速度、blend 時間、再生後の次の動作、In、Out、event
     // Locomotion ------------------------------------------------------------
     animation.AddAction({ .name = Action::Idle,    .clipName = "Idle50",       .loop = true,.footIK = true,  .blendInSeconds = 0.30f });
 
@@ -191,7 +191,7 @@ void PlayerAnimation::Configure(CharacterAnimationController& animation)
     // Death---------------------------------------------------------
     animation.AddAction({ .name=Action::Death, .clipName="DeathGround_0",         .rootMotion=true, .blendInSeconds=0.05f,.events = { { "Death", 1.0f }},.actionLock = {.lockMove = true, .lockTurn = true, .lockAttack = true, .lockDodge = true, .lockJump = true,.lockCounter = true } });
 
-    //初期化
+    // 初期化
     animation.Play(Action::Idle);
 
     //Event
@@ -358,14 +358,14 @@ bool PlayerAnimation::HandleCriticalState(const PlayerAnimationInput& input)
         return false;
     }
 
-    // 同一個 Hit Animation 唔需要重新播放
+    // 同じ Hit Animation を再生し直す必要はない
     /*if (current == action)
         return false;*/
 
     if (knockback)
         m_knockdownOnBack = false;
 
-    // 只在進入新 Hit 時播放
+    // 新しい Hit に入ったときだけ再生
     return m_animation->Play(action, AnimationLayer::Base, true);
 }
 
@@ -373,13 +373,13 @@ bool PlayerAnimation::HandleKnockbackState(const PlayerAnimationInput& input)
 {
     const std::string& action = m_animation->CurrentAction(AnimationLayer::Base);
 
-    // Knockback：空中飛行
+    // Knockback: 空中を飛んでいる
     if (action == Action::KnockbackFwd || action == Action::KnockbackBwd || action == Action::KnockbackSide)
     {
-        // 水平擊飛完成，而且開始下降
+        // 水平に吹き飛ばされた後、下降を開始
         const bool canFall = !input.knockbackMoving && input.verticalSpeed <= 0.0f;
 
-        // 防止角色提早落地，動畫仍停留在空中
+        // キャラクターが実際に着地する前に、空中アニメーションが止まるのを防ぐ
         if (canFall)
         {
             m_animation->Play(Action::Knockdown,AnimationLayer::Base,true);
@@ -387,10 +387,10 @@ bool PlayerAnimation::HandleKnockbackState(const PlayerAnimationInput& input)
         return true;
     }
 
-    // Knockdown：從空中跌落地面
+    // Knockdown: 空中から地面に落下
     if (action == Action::Knockdown)
     {
-        // 動畫播完 + 角色真正落地
+        // アニメーション再生が終了し、キャラクターが実際に着地した
         if (input.grounded && m_animation->IsFinished(AnimationLayer::Base))
         {
             m_animation->Play(m_knockdownOnBack? Action::StandUpBack : Action::StandUpFront,AnimationLayer::Base,
@@ -399,7 +399,7 @@ bool PlayerAnimation::HandleKnockbackState(const PlayerAnimationInput& input)
         return true;
     }
 
-    // StandUp：起身
+    // StandUp: 起き上がる
     if (action == Action::StandUpFront || action == Action::StandUpBack)
     {
         if (m_animation->IsFinished(AnimationLayer::Base))
@@ -433,13 +433,13 @@ bool PlayerAnimation::HandleJumpState(const PlayerAnimationInput& input)
             return true;
         }
 
-        // JumpAttack 播完，返回空中動作
+        // JumpAttack の再生後、空中動作に戻る
         if (action == Action::JumpAttack)
         {
             if (m_animation->IsFinished(AnimationLayer::Base))
             {
-                // 如果仍然上升，回到 JumpRise
-                // 如果正在下降，回到 JumpFall
+                // まだ上昇中なら JumpRise に戻る
+                // 下降中なら JumpFall に戻る
                 const char* nextAction = input.verticalSpeed > 0.0f
                     ? Action::JumpRise : Action::JumpFall;
 
@@ -449,7 +449,7 @@ bool PlayerAnimation::HandleJumpState(const PlayerAnimationInput& input)
             return true;
         }
 
-        // 防止 Hit 的 nextAction=Idle 令角色在空中維持 Idle
+        // Hit の nextAction=Idle によって、空中で Idle のままになるのを防ぐ
         if (m_jumpStartedByPlayer && action == Action::Idle)
         {
             m_animation->Play(input.verticalSpeed > 0.0f? Action::JumpRise : Action::JumpFall,
@@ -459,7 +459,7 @@ bool PlayerAnimation::HandleJumpState(const PlayerAnimationInput& input)
             return true;
         }
 
-        // 空中攻擊輸入
+        // 空中攻撃の入力
         if (m_jumpStartedByPlayer && m_attackBuffer > 0.0f && CanAttack() && !IsAttackAction(action))
         {
             m_attackBuffer = 0.0f;
@@ -468,7 +468,7 @@ bool PlayerAnimation::HandleJumpState(const PlayerAnimationInput& input)
             return true;
         }
 
-        // 正常跳躍：上升 -> 下降
+        // 通常のジャンプ: 上昇 -> 下降
         if (m_jumpStartedByPlayer && action == Action::JumpRise &&
             input.verticalSpeed <= FallVelocityThreshold)
         {
@@ -624,7 +624,7 @@ bool PlayerAnimation::FullBodyAttack()
     const std::string& action = m_animation->CurrentAction(AnimationLayer::Base);
     const bool attacking = IsAttackAction(action);
 
-    // ComboOpen 時可由 Attack1 -> Attack2 -> Attack3 -> Attack4。
+    // ComboOpen 中は Attack1 -> Attack2 -> Attack3 -> Attack4 とつなげられる。
     if (m_attackBuffer > 0.0f && CanAttack() &&
         (!attacking || m_comboWindowOpen))
     {
@@ -633,7 +633,7 @@ bool PlayerAnimation::FullBodyAttack()
         return true;
     }
 
-    // 攻擊播完前，禁止 locomotion 覆蓋 Base Layer。
+    // 攻撃の再生が終わるまで locomotion が Base Layer を上書きしないようにする。
     if (attacking && !m_animation->IsFinished(AnimationLayer::Base))
         return true;
 

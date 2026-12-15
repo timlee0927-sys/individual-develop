@@ -333,7 +333,7 @@ void TrailManager::StopTrail(int id)
         if (!IsValidTrail(id)) return;
 
         TrailInstance& trail = m_trails[id];
-        trail.active = false;  //trail history保留
+        trail.active = false;  // trail history を保持
     }
 }
 
@@ -355,7 +355,7 @@ void TrailManager::StopAllTrails()
         if (!IsValidTrail(id)) return;
 
         TrailInstance& trail = m_trails[id];
-        trail.active = false;  //trail history保留
+        trail.active = false;  // trail history を保持
     }
 }
 
@@ -367,7 +367,7 @@ void TrailManager::DrawDebugGUI()
 
     ImGui::DragInt("Subdivisions", &Subdivisions, 1, 1, 64);
 
-    // 根據 Group Name 整理 Trail
+    // Group Name ごとに Trail を整理
     std::map<std::string, std::vector<int>> groups;
 
     for (int i = 0; i < static_cast<int>(m_trails.size()); ++i)
@@ -492,7 +492,7 @@ void TrailManager::DrawDebugGUI()
 
             ImGui::Separator();
 
-            // 個別 Trail
+            // 個別の Trail
             for (int id : ids)
             {
                 TrailInstance& trail = m_trails[id];

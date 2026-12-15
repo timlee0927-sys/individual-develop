@@ -25,7 +25,7 @@ void MovementComponent::Turn(float elapsedTime, float& angleY, float vx, float v
 
     const float targetYaw = atan2f(vx, vz);
     const float deltaYaw = wrapAngle(targetYaw - angleY);
-    const float maxTurn = speed * elapsedTime; // turnSpeed 是 radians / second
+    const float maxTurn = speed * elapsedTime; // turnSpeed の単位は radians / second
     const float turn = std::clamp(deltaYaw, -maxTurn, maxTurn);
 
     angleY = wrapAngle(angleY + turn);
@@ -88,12 +88,12 @@ void MovementComponent::UpdateHorizontalVelocity(float elapsedTime)
             float dirX = vx / oldSpeed;
             float dirZ = vz / oldSpeed;
 
-            // 避免最後一幀減速超過零
+            // 最終フレームで減速しすぎて速度が 0 未満になるのを防ぐ
             float moveTime = (std::min)(dt,oldSpeed / knockbackData.Deceleration);
 
             float newSpeed = (std::max)(0.0f,oldSpeed - knockbackData.Deceleration * moveTime);
 
-            // 使用平均速度計算本幀位移
+            // 平均速度からこのフレームの移動量を計算
             float frameDistance =(oldSpeed + newSpeed) * 0.5f * moveTime;
 
             knockbackData.FrameMove.x = dirX * frameDistance;
@@ -198,7 +198,7 @@ void MovementComponent::UpdateHorizontalVelocity(float elapsedTime)
 
         float friction = currentFriction * elapsedTime;
 
-        // 空中阻力調整
+        // 空中での抵抗を調整
         if (!MovementData.isGround)
         {
             friction *= MovementData.airControl;
@@ -238,7 +238,7 @@ void MovementComponent::UpdateHorizontalVelocity(float elapsedTime)
             MovementData.velocity.x += dirX * acceleration;
             MovementData.velocity.z += dirZ * acceleration;
 
-            // 限制玩家主動移動帶來的速度，不超過 maxMoveSpeed
+            // プレイヤーの操作による速度を maxMoveSpeed 以下に制限
             float newLength = sqrtf(MovementData.velocity.x * MovementData.velocity.x + MovementData.velocity.z * MovementData.velocity.z);
             if (newLength > MovementData.maxMoveSpeed)
             {
@@ -249,7 +249,7 @@ void MovementComponent::UpdateHorizontalVelocity(float elapsedTime)
     }
     else
     {
-        // 當速度被擊飛超過 maxMoveSpeed 時，忽略玩家的搖桿輸入，防止玩家在被踢飛時強行用搖桿煞車
+        // 吹き飛ばし速度が maxMoveSpeed を超えている間は、プレイヤーのスティック入力を無視する。吹き飛ばされている間に操作で急ブレーキをかけられないようにする。
         MovementData.moveVecX = 0;
         MovementData.moveVecZ = 0;
     }
@@ -265,7 +265,7 @@ void MovementComponent::UpdateHorizontalMove(float elapsedTime, DirectX::XMFLOAT
     DirectX::XMFLOAT3 moveXZ = {};
     if (knockbackData.usedKnockbackThisFrame)
     {
-        // Knockback 使用已計算好的位移
+        // Knockback には計算済みの移動量を使う
         moveXZ = knockbackData.FrameMove;
     }
     else
@@ -391,7 +391,7 @@ void MovementComponent::StartKnockback(const DirectX::XMFLOAT3& direction,
     if (MovementData.velocity.y > 0.0f) MovementData.isGround = false;
     if (horizontalSpeed <= 0.0f || knockbackData.TargetDistance <= 0.0001f) return;
 
-    // 正規化水平擊退方向
+    // 水平なノックバック方向を正規化
     float length = sqrtf(direction.x * direction.x + direction.z * direction.z);
 
     if (length < 0.0001f)

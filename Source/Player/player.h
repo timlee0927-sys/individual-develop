@@ -21,9 +21,9 @@ private:
 
         float maxStamina = 100.0f;
         float stamina = 100.0f;
-        float recoveryRate = 55.0f; // 每秒恢復的耐力值
-        float recoveryDelay = 0.45f; // 耐力恢復延遲時間
-        float recoveryTimer = 0.0f; // 計時器，用於追蹤延遲時間
+        float recoveryRate = 55.0f; // 1 秒あたりに回復するスタミナ量
+        float recoveryDelay = 0.45f; // スタミナ回復までの遅延時間
+        float recoveryTimer = 0.0f; // 遅延時間を計るタイマー
 
         float counterCost = 10.0f;
         float dodgeCost = 15.0f;

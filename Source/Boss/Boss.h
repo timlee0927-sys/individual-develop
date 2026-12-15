@@ -126,8 +126,8 @@ private:
 
     struct Jump
     {
-        float jumpP1Height = 3.0f;       // 想跳高幾多世界單位
-        float riseDuration = 0.75f;    // 起跳後幾耐到最高點
+        float jumpP1Height = 3.0f;       // ジャンプの高さ（ワールド単位）
+        float riseDuration = 0.75f;    // ジャンプ開始から頂点に達するまでの時間
 
         float hoverDuration = 0.0f;
         float hoverRemaining = 0.0f;
@@ -166,10 +166,10 @@ private:
         struct Params
         {
             std::string PivotBone = "ball_r";
-            float AimOffsetDegrees = 0;   // 對準方向：0 前、90 右、-90 左
-            float Speed = 90.0f;              // 轉速
-            float LeftMaxAngle = 45.0f;   // 向左累計最多幾多度；0 = 禁止
-            float RightMaxAngle = 45.0f;  // 向右累計最多幾多度；0 = 禁止
+            float AimOffsetDegrees = 0;   // 向きを合わせる方向: 0 前、90 右、-90 左
+            float Speed = 90.0f;              // 回転速度
+            float LeftMaxAngle = 45.0f;   // 左方向への累積回転上限（度）。0 = 無効
+            float RightMaxAngle = 45.0f;  // 右方向への累積回転上限（度）。0 = 無効
         };
 
         bool Enabled = false;
@@ -178,7 +178,7 @@ private:
         float LastTime = 0.0f;
         std::string Action;
 
-        // { action 名稱, { 支撐腳, 左轉上限, 右轉上限 } }
+        // { action 名、{ 支持脚、左回転上限、右回転上限 } }
         std::unordered_map<std::string, Params> ParamsByAction =
         {
              { "RightHandAttack2", { "pelvis", 0.0f,720.0f, 360.0f, 20.0f } },
@@ -205,8 +205,8 @@ private:
         float stunRemaining = 0.0f;
         float stunRemainingTimer = 5.0f;
         float stunDecayDelay = 0.0f;
-        float stunRecoverTime = 3.0f; //幾秒後開始回復
-        float decaySpeed = 0.5f; //每秒回復的stun point
+        float stunRecoverTime = 3.0f; // 回復開始までの秒数
+        float decaySpeed = 0.5f; // 1 秒あたりに回復する stun point
 
     }stunParms;
 
@@ -243,18 +243,18 @@ private:
     struct Navigation
     {
         std::vector<DirectX::XMFLOAT3> Waypoints;
-        size_t PointIndex = 0; //目前要前往嘅 Waypoint
-        float waypointRadius = 0.45f; // 到達waypoint 誤差
+        size_t PointIndex = 0; // 現在向かっている Waypoint
+        float waypointRadius = 0.45f; // Waypoint の到達判定誤差
         float RepathTimer = 0.0f;
         float RepathInterval = 0.45f;
-        float playerMoveThreshold = 1.5f;  //玩家移動了多少距離就重新計算路線
-        float PathAge = 0.0f; //目前路線自採用以來累積嘅追擊時間
+        float playerMoveThreshold = 1.5f;  // プレイヤーがこの距離だけ移動したら経路を再計算
+        float PathAge = 0.0f; // 現在の経路を使い始めてからの追跡時間
         DirectX::XMFLOAT3 LastPlayerPosition = {};
 
         struct WaypointProgress
         {
             float LastProgressDistance = FLT_MAX;
-            float StalledTime = 0.0f; //卡住重新計算路線
+            float StalledTime = 0.0f; // スタックした場合に経路を再計算
         } Progress;
 
         bool MoveForward = false;

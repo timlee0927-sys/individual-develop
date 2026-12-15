@@ -64,9 +64,9 @@ std::vector<Model::Mesh> ModelMessDivide::Split(
         float centerY = (chunk.aabbMin.y + chunk.aabbMax.y) * 0.5f;
         float centerZ = (chunk.aabbMin.z + chunk.aabbMax.z) * 0.5f;
 
-        // 記錄偏移
+        // オフセットを記録
         chunk.localOffset = { centerX, centerY, centerZ };
-        // 將頂點移動到以 chunk 中心為原點
+        // 頂点を移動し、chunk の中心を原点にする
         for (auto& v : chunk.vertices)
         {
             v.position.x -= centerX;
@@ -74,14 +74,14 @@ std::vector<Model::Mesh> ModelMessDivide::Split(
             v.position.z -= centerZ;
         }
 
-        // 更新 AABB（現在是以 chunk 為中心）
+        // AABB を更新（chunk の中心を基準にする）
         chunk.aabbMin.x -= centerX;
         chunk.aabbMin.y -= centerY;
         chunk.aabbMin.z -= centerZ;
         chunk.aabbMax.x -= centerX;
         chunk.aabbMax.y -= centerY;
         chunk.aabbMax.z -= centerZ;
-        // AABB 計算
+        // AABB を計算
         chunk.aabbMin = { FLT_MAX,  FLT_MAX,  FLT_MAX };
         chunk.aabbMax = { -FLT_MAX, -FLT_MAX, -FLT_MAX };
         for (auto& v : chunk.vertices)

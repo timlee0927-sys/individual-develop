@@ -71,10 +71,10 @@ void UI::UpdateBar(float elapsedTime)
 
 			const float target = static_cast<float>(currentPoint);
 
-			// HP / SP 減少
+			// HP / SP の減少
 			if (currentPoint < bar.lastHP)
 			{
-				// 只有新一段消耗才觸發 Delay
+				// 新しい消費が始まったときだけ Delay を発生
 				if (!bar.isDecreaseSequence)
 				{
 					bar.hpDelayTimer = delay;
@@ -85,12 +85,12 @@ void UI::UpdateBar(float elapsedTime)
 					bar.isDecreaseSequence = true;
 				}
 
-				// 記錄最近一次消耗
+				// 最後に消費した時刻を記録
 				bar.decreaseGapTimer = 0.0f;
 			}
 			else
 			{
-				// 包括 SP 正在自動回復的情況
+				// SP が自動回復中の場合も含む
 				if (bar.isDecreaseSequence)
 				{
 					bar.decreaseGapTimer += elapsedTime;
@@ -101,7 +101,7 @@ void UI::UpdateBar(float elapsedTime)
 					}
 				}
 
-				// HP 回復時直接同步
+				// HP 回復時はすぐに同期
 				if (currentPoint > bar.lastHP && instantRecovery)
 				{
 					bar.delayedHP = target;
@@ -113,20 +113,20 @@ void UI::UpdateBar(float elapsedTime)
 
 			bar.lastHP = currentPoint;
 
-			// 延遲只會在第一次消耗時啟動
+			// 遅延は最初に消費したときだけ開始
 			if (bar.hpDelayTimer > 0.0f)
 			{
 				bar.hpDelayTimer = (std::max)(0.0f,bar.hpDelayTimer - elapsedTime);
 				return;
 			}
 
-			// 黃色 Bar 高於目前數值
+			// 黄色い Bar が現在値より上にある
 			if (bar.delayedHP > target)
 			{
 				bar.delayedHP = 
 					(std::max)(target,bar.delayedHP - maxPoint * decreaseSpeed * elapsedTime);
 			}
-			// 黃色 Bar 低於目前數值
+			// 黄色い Bar が現在値より下にある
 			else if (bar.delayedHP < target)
 			{
 				bar.delayedHP = (std::min)
